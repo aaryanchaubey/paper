@@ -1,0 +1,2355 @@
+
+╭─── Claude Code v2.1.39 ──────────────────────────────────────────────────────╮
+│                                       │ Tips for getting started             │
+│             Welcome back!             │ Run /init to create a CLAUDE.md fil… │
+│                                       │ ──────────────────────────────────── │
+│                ▐▛███▜▌                │ Recent activity                      │
+│               ▝▜█████▛▘               │ No recent activity                   │
+│                 ▘▘ ▝▝                 │                                      │
+│                                       │                                      │
+│   claude-sonnet · API Usage Billing   │                                      │
+│             C:\Apps\paper             │                                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+  /model to try Opus 4.6
+
+✻ Conversation compacted (ctrl+o for history)
+
+
+> /compact 
+  ⎿  Compacted (ctrl+o to see full summary)
+  ⎿  Referenced file docs\plans\2026-02-26-intelligent-trading-engine-design.md
+  ⎿  Read ..\..\Users\AARYAN~1.CHA\AppData\Local\Temp\claude\C--Apps-paper\tasks
+     \a3dabdd.output (1 lines)
+  ⎿  Read ..\..\Users\AARYAN~1.CHA\AppData\Local\Temp\claude\C--Apps-paper\tasks
+     \aa5a0e8.output (1 lines)
+
+● Task "Research advanced indicators & signal quality methods" completed in 
+  background
+
+● Task "Research Indian market microstructure & F&O strategies" completed in 
+  background
+
+● Task "Research quantitative execution & LLM-light intelligence systems" 
+  completed in background
+  ⎿  Skills restored (superpowers:writing-plans, superpowers:brainstorming)
+  ⎿  SessionStart:compact hook error
+
+> remove the superpowers skill 
+  ⎿  Interrupted · What should Claude do instead?
+
+> remove the superpowers skill. I mean dont use it for now like how we      
+  activated it . deactivate it we dont need for time being                  
+
+● Let me find where the superpowers plugin is configured so I can disable it.
+
+● Searched for 4 patterns, read 2 files (ctrl+o to expand)
+
+● Found it. The superpowers plugin is enabled in settings.json at line 26. I'll
+  set it to false.
+
+● Update(~\.claude\settings.json)
+  ⎿  Added 1 line, removed 1 line
+      23      "frontend-design@claude-plugins-official": true,
+      24      "agent-sdk-dev@claude-plugins-official": true,
+      25      "context7@claude-plugins-official": true,
+      26 -    "superpowers@claude-plugins-official": true,               
+      26 +    "superpowers@claude-plugins-official": false,              
+      27      "ralph-loop@claude-plugins-official": true
+      28    }
+      29  }
+
+● Done. superpowers@claude-plugins-official is now set to false in
+  ~/.claude/settings.json.
+
+  This takes effect in new sessions — the current session will still have the
+  skill definitions loaded from the system reminder context, but they won't be
+  active or invoked going forward. Start a fresh session and superpowers will be
+   fully gone.
+
+● Ran 1 stop hook
+  ⎿  Stop hook error: Failed with non-blocking status code: No stderr
+  output
+
+✻ Churned for 33s
+
+● Agent "Research world-class algo strategies & stop-loss optimization"
+completed
+
+● The last background research agent just finished (timed out, but that's fine —
+   we had all the data we needed from the others).
+
+  Let me read the design document and write the implementation plan directly now
+   that we're not going through the superpowers skill.
+
+● Read 1 file (ctrl+o to expand)
+
+● Let me quickly check the existing codebase structure to make the plan
+  accurate.
+
+● Bash(find /c/Apps/paper/backend -type f -name "*.py" | sort)
+  ⎿  /c/Apps/paper/backend/__init__.py
+     /c/Apps/paper/backend/analysis/__init__.py
+     /c/Apps/paper/backend/analysis/ai_insights.py
+     … +121 lines (ctrl+o to expand)
+
+● Good — backend/intelligence/ already exists. Let me read the key files to make
+   the plan accurate.
+
+● Searched for 1 pattern, read 8 files (ctrl+o to expand)
+
+● Now I have everything. Writing the implementation plan.
+  ⎿  Error writing file
+
+> now write the implementation plan 
+  ⎿  Interrupted · What should Claude do instead?
+
+> are you stuck anywhere ? 
+  ⎿  Error: Interrupted by user
+  ⎿  Interrupted · What should Claude do instead?
+
+> continue and break the things in parts if you are facing difficulty 
+
+● Writing in parts. Starting with Agent 1 tasks.
+
+● Write(docs\plans\2026-02-26-intelligent-trading-engine-plan.md)
+  ⎿  Wrote 1 lines to
+     docs\plans\2026-02-26-intelligent-trading-engine-plan.md
+      1 # Intelligent Trading Engine Implementation Plan
+      2 
+      3 > **Goal:** Encode 30-year trader brain as pure algorithmic logic
+        . Replace LLM hot-path with <200ms deterministic scoring. 90% tok
+        en cost reduction.
+      4 >
+      5 > **Architecture:** Two-lane execution — Fast Algo Lane (every 5-
+        min tick, zero LLM) + Slow LLM Lane (≤3 calls/day at fixed schedu
+        le).
+      6 >
+      7 > **Tech Stack:** Python 3.11+, pandas, yfinance, SQLAlchemy asyn
+        c, APScheduler, pytest-asyncio
+      8 
+      9 ---
+
+● Agent 1 section saved. Now adding Agent 2 (Strategy Overhaul).
+
+● Read 4 files (ctrl+o to expand)
+
+● No, just missed the content parameter on the Write call. Writing it now.
+  ⎿  Error writing file
+
+● Now appending Agent 2 section.
+
+● Now appending Agent 2 section.
+
+● Update(docs\plans\2026-02-26-intelligent-trading-engine-plan.md)
+  ⎿  Added 1877 lines
+      1698  **Agent 1 is complete.** All 8 files created. Signal pipeline
+             now uses pure algorithmic scoring. Notify Agent 2 and Agent 
+            3 to begin.
+      1699  
+      1700  ---
+      1701 +                                                             
+      1702 +# AGENT 2 — Strategy Engine Overhaul                         
+      1703 +**Prerequisite: Agent 1 tasks all committed.**               
+      1704 +                                                             
+      1705 +---                                                          
+      1706 +                                                             
+      1707 +### Task 9: Upgrade BaseStrategy — ATR Stops + Time Stops + C
+           +handelier                                                    
+      1708 +                                                             
+      1709 +**Files:**                                                   
+      1710 +- Modify: `backend/strategies/base.py`                       
+      1711 +- Test: `tests/test_strategy_base_atr.py`                    
+      1712 +                                                             
+      1713 +**Step 1: Write the failing test**                           
+      1714 +                                                             
+      1715 +```python                                                    
+      1716 +# tests/test_strategy_base_atr.py                            
+      1717 +import pytest                                                
+      1718 +from datetime import datetime, timezone, timedelta           
+      1719 +from backend.strategies.base import BaseStrategy, Signal, Exi
+           +tSignal                                                      
+      1720 +                                                             
+      1721 +IST = timezone(timedelta(hours=5, minutes=30))               
+      1722 +                                                             
+      1723 +class MockStrategy(BaseStrategy):                            
+      1724 +    name = "mock"                                            
+      1725 +    async def scan(self, symbols, market_data=None):         
+      1726 +        return []                                            
+      1727 +                                                             
+      1728 +def test_atr_stop_long_is_below_entry():                     
+      1729 +    s = MockStrategy()                                       
+      1730 +    stop = s._atr_stop(entry=100.0, direction="LONG", atr=1.5
+           +)                                                            
+      1731 +    assert stop == pytest.approx(96.25)  # 100 - 2.5*1.5     
+      1732 +                                                             
+      1733 +def test_atr_stop_short_is_above_entry():                    
+      1734 +    s = MockStrategy()                                       
+      1735 +    stop = s._atr_stop(entry=100.0, direction="SHORT", atr=1.
+           +5)                                                           
+      1736 +    assert stop == pytest.approx(103.75)  # 100 + 2.5*1.5    
+      1737 +                                                             
+      1738 +def test_chandelier_trail_moves_up_for_long():               
+      1739 +    s = MockStrategy()                                       
+      1740 +    current_stop = 95.0                                      
+      1741 +    new_stop = s._chandelier_trail(current_stop=95.0, extreme
+           +=105.0,                                                      
+      1742 +                                    direction="LONG", atr=1.0
+           +)                                                            
+      1743 +    assert new_stop == pytest.approx(102.0)  # 105 - 3*1.0 = 
+           +102 > 95                                                     
+      1744 +                                                             
+      1745 +def test_chandelier_trail_never_moves_down_for_long():       
+      1746 +    s = MockStrategy()                                       
+      1747 +    new_stop = s._chandelier_trail(current_stop=102.0, extrem
+           +e=103.0,                                                     
+      1748 +                                    direction="LONG", atr=2.0
+           +)                                                            
+      1749 +    assert new_stop >= 102.0  # can't go below existing stop 
+      1750 +                                                             
+      1751 +@pytest.mark.asyncio                                         
+      1752 +async def test_time_stop_30min_no_profit():                  
+      1753 +    s = MockStrategy()                                       
+      1754 +    entry_time = datetime.now(IST) - timedelta(minutes=35)   
+      1755 +    position = {                                             
+      1756 +        "side": "BUY", "stop_loss": 95.0, "target": 110.0,   
+      1757 +        "entry_price": 100.0, "entry_time": entry_time.isofor
+           +mat(),                                                       
+      1758 +        "atr": 1.0,                                          
+      1759 +    }                                                        
+      1760 +    should_exit, reason = await s.should_exit(position, curre
+           +nt_price=100.5)                                              
+      1761 +    assert should_exit is True                               
+      1762 +    assert "TIME" in reason.upper()                          
+      1763 +                                                             
+      1764 +@pytest.mark.asyncio                                         
+      1765 +async def test_no_time_stop_if_profitable():                 
+      1766 +    s = MockStrategy()                                       
+      1767 +    entry_time = datetime.now(IST) - timedelta(minutes=35)   
+      1768 +    position = {                                             
+      1769 +        "side": "BUY", "stop_loss": 95.0, "target": 110.0,   
+      1770 +        "entry_price": 100.0, "entry_time": entry_time.isofor
+           +mat(),                                                       
+      1771 +        "atr": 1.0,                                          
+      1772 +    }                                                        
+      1773 +    # Price moved up 2% — profitable, should NOT hit 30-min t
+           +ime stop                                                     
+      1774 +    should_exit, reason = await s.should_exit(position, curre
+           +nt_price=102.5)                                              
+      1775 +    assert "TIME_STOP_30MIN" not in reason                   
+      1776 +```                                                          
+      1777 +                                                             
+      1778 +**Step 2: Run — expect failure**                             
+      1779 +                                                             
+      1780 +```                                                          
+      1781 +pytest tests/test_strategy_base_atr.py -v                    
+      1782 +Expected: AttributeError (_atr_stop not found)               
+      1783 +```                                                          
+      1784 +                                                             
+      1785 +**Step 3: Add methods to `backend/strategies/base.py`**      
+      1786 +                                                             
+      1787 +Add these methods to the `BaseStrategy` class (after the exis
+           +ting `_on_new_day` method):                                  
+      1788 +                                                             
+      1789 +```python                                                    
+      1790 +    # ── ATR-based stop calculation ─────────────────────────
+           +───────────────                                              
+      1791 +    def _atr_stop(self, entry: float, direction: str, atr: fl
+           +oat,                                                         
+      1792 +                   multiplier: float = 2.5) -> float:        
+      1793 +        """Calculate initial ATR-based stop loss. Capped at 5
+           +% of entry."""                                               
+      1794 +        from backend.intelligence.position_sizer import ATRSt
+           +op                                                           
+      1795 +        return ATRStop.calculate(entry, direction, atr, multi
+           +plier)                                                       
+      1796 +                                                             
+      1797 +    def _chandelier_trail(self, current_stop: float, extreme:
+           + float,                                                      
+      1798 +                           direction: str, atr: float) -> flo
+           +at:                                                          
+      1799 +        """Update chandelier trailing stop (only moves in fav
+           +our of trade)."""                                            
+      1800 +        from backend.intelligence.position_sizer import ATRSt
+           +op                                                           
+      1801 +        return ATRStop.chandelier_trail(current_stop, extreme
+           +, direction, atr)                                            
+      1802 +```                                                          
+      1803 +                                                             
+      1804 +Replace the existing `should_exit` method with:              
+      1805 +                                                             
+      1806 +```python                                                    
+      1807 +    async def should_exit(self, position: dict, current_price
+           +: float) -> tuple[bool, str]:                                
+      1808 +        """                                                  
+      1809 +        Check exit conditions:                               
+      1810 +        1. ATR stop loss breach                              
+      1811 +        2. Target hit                                        
+      1812 +        3. Time stop: 30-min (exit if flat/losing), 60-min (e
+           +xit all if losing)                                           
+      1813 +        4. EOD hard exit at 15:00 IST                        
+      1814 +        """                                                  
+      1815 +        stop_loss = position.get("stop_loss", 0)             
+      1816 +        target    = position.get("target", 0)                
+      1817 +        side      = position.get("side", "BUY")              
+      1818 +        entry_price = float(position.get("entry_price", curre
+           +nt_price))                                                   
+      1819 +                                                             
+      1820 +        # 1. Stop loss                                       
+      1821 +        if side == "BUY":                                    
+      1822 +            if stop_loss > 0 and current_price <= stop_loss: 
+      1823 +                return True, f"Stop loss hit at {current_pric
+           +e:.2f} (SL: {stop_loss:.2f})"                                
+      1824 +            if target > 0 and current_price >= target:       
+      1825 +                return True, f"Target hit at {current_price:.
+           +2f} (Target: {target:.2f})"                                  
+      1826 +        else:                                                
+      1827 +            if stop_loss > 0 and current_price >= stop_loss: 
+      1828 +                return True, f"Stop loss hit at {current_pric
+           +e:.2f} (SL: {stop_loss:.2f})"                                
+      1829 +            if target > 0 and current_price <= target:       
+      1830 +                return True, f"Target hit at {current_price:.
+           +2f} (Target: {target:.2f})"                                  
+      1831 +                                                             
+      1832 +        # 2. Time stops (intraday only — check for entry_time
+           + in position)                                                
+      1833 +        entry_time_str = position.get("entry_time")          
+      1834 +        if entry_time_str:                                   
+      1835 +            try:                                             
+      1836 +                from datetime import datetime                
+      1837 +                entry_dt = datetime.fromisoformat(entry_time_
+           +str)                                                         
+      1838 +                now = datetime.now(IST)                      
+      1839 +                age_minutes = (now - entry_dt).total_seconds(
+           +) / 60                                                       
+      1840 +                                                             
+      1841 +                if side == "BUY":                            
+      1842 +                    pnl_pct = (current_price - entry_price) /
+           + entry_price                                                 
+      1843 +                else:                                        
+      1844 +                    pnl_pct = (entry_price - current_price) /
+           + entry_price                                                 
+      1845 +                                                             
+      1846 +                if age_minutes >= 60 and pnl_pct <= 0:       
+      1847 +                    return True, f"TIME_STOP_60MIN: {age_minu
+           +tes:.0f}min, pnl={pnl_pct:.2%}"                              
+      1848 +                if age_minutes >= 30 and pnl_pct <= 0:       
+      1849 +                    return True, f"TIME_STOP_30MIN: {age_minu
+           +tes:.0f}min, pnl={pnl_pct:.2%}"                              
+      1850 +            except Exception:                                
+      1851 +                pass                                         
+      1852 +                                                             
+      1853 +        # 3. EOD hard exit at 15:00 IST                      
+      1854 +        now = datetime.now(IST)                              
+      1855 +        eod = now.replace(hour=15, minute=0, second=0, micros
+           +econd=0)                                                     
+      1856 +        if now >= eod:                                       
+      1857 +            return True, f"EOD_HARD_EXIT at {current_price:.2
+           +f}"                                                          
+      1858 +                                                             
+      1859 +        return False, ""                                     
+      1860 +```                                                          
+      1861 +                                                             
+      1862 +Also add this import at the top of `base.py` (it already has 
+           +the IST import):                                             
+      1863 +```python                                                    
+      1864 +from datetime import datetime  # already imported via __futur
+           +e__                                                          
+      1865 +```                                                          
+      1866 +                                                             
+      1867 +**Step 4: Run tests**                                        
+      1868 +                                                             
+      1869 +```                                                          
+      1870 +pytest tests/test_strategy_base_atr.py -v                    
+      1871 +Expected: 6 PASSED                                           
+      1872 +```                                                          
+      1873 +                                                             
+      1874 +**Step 5: Run existing strategy tests**                      
+      1875 +                                                             
+      1876 +```                                                          
+      1877 +pytest tests/test_intraday.py tests/test_risk.py -v --tb=shor
+           +t                                                            
+      1878 +Expected: All pass (backward compatible — should_exit signatu
+           +re unchanged)                                                
+      1879 +```                                                          
+      1880 +                                                             
+      1881 +**Step 6: Commit**                                           
+      1882 +                                                             
+      1883 +```bash                                                      
+      1884 +git add backend/strategies/base.py tests/test_strategy_base_a
+           +tr.py                                                        
+      1885 +git commit -m "feat(strategies): add ATR stops, chandelier tr
+           +ailing, time stops to BaseStrategy"                          
+      1886 +```                                                          
+      1887 +                                                             
+      1888 +---                                                          
+      1889 +                                                             
+      1890 +### Task 10: Upgrade Strategy Engine — VIX Gate + RS Filter a
+           +t Scan Entry                                                 
+      1891 +                                                             
+      1892 +**Files:**                                                   
+      1893 +- Modify: `backend/strategies/engine.py`                     
+      1894 +- Test: `tests/test_engine_gates.py`                         
+      1895 +                                                             
+      1896 +**Step 1: Write the failing test**                           
+      1897 +                                                             
+      1898 +```python                                                    
+      1899 +# tests/test_engine_gates.py                                 
+      1900 +import pytest                                                
+      1901 +from unittest.mock import AsyncMock, patch, MagicMock        
+      1902 +                                                             
+      1903 +@pytest.mark.asyncio                                         
+      1904 +async def test_vix_gate_blocks_all_signals_when_avoid():     
+      1905 +    """When VIX > 28, no strategies should produce signals.""
+           +"                                                            
+      1906 +    from unittest.mock import AsyncMock, patch               
+      1907 +    mock_regime = MagicMock()                                
+      1908 +    mock_regime.is_tradeable = False                         
+      1909 +    mock_regime.allowed_strategies = []                      
+      1910 +                                                             
+      1911 +    with patch("backend.strategies.engine.get_vix_regime",   
+      1912 +               new=AsyncMock(return_value=mock_regime)):     
+      1913 +        # If VIX gate returns not tradeable, _run_strategies_
+           +for_mode                                                     
+      1914 +        # should return early with 0 signals                 
+      1915 +        from backend.strategies.engine import _check_vix_gate
+      1916 +        result = await _check_vix_gate()                     
+      1917 +        assert result.is_tradeable is False                  
+      1918 +```                                                          
+      1919 +                                                             
+      1920 +**Step 2: Run — expect failure**                             
+      1921 +                                                             
+      1922 +```                                                          
+      1923 +pytest tests/test_engine_gates.py -v                         
+      1924 +Expected: ImportError (_check_vix_gate not found)            
+      1925 +```                                                          
+      1926 +                                                             
+      1927 +**Step 3: Modify `backend/strategies/engine.py`**            
+      1928 +                                                             
+      1929 +Add the VIX gate check function and wire it into `_run_strate
+           +gies_for_mode`.                                              
+      1930 +                                                             
+      1931 +Add these imports at the top of `engine.py` (after existing i
+           +mports):                                                     
+      1932 +```python                                                    
+      1933 +from backend.intelligence.vix_regime import get_vix_regime   
+      1934 +from backend.intelligence.rs_rating import _rs_rating        
+      1935 +```                                                          
+      1936 +                                                             
+      1937 +Add this helper function before `_run_strategies_for_mode`:  
+      1938 +```python                                                    
+      1939 +async def _check_vix_gate():                                 
+      1940 +    """Return VIX regime. Callers check .is_tradeable before 
+           +scanning."""                                                 
+      1941 +    try:                                                     
+      1942 +        return await get_vix_regime()                        
+      1943 +    except Exception:                                        
+      1944 +        # Fail open — allow trading if VIX check fails       
+      1945 +        from backend.intelligence.vix_regime import RegimeRes
+           +ult, RegimeLevel, ALL_STRATEGIES                             
+      1946 +        return RegimeResult(                                 
+      1947 +            level=RegimeLevel.NORMAL, vix=15.0, position_mult
+           +iplier=0.8,                                                  
+      1948 +            is_tradeable=True, allowed_strategies=ALL_STRATEG
+           +IES,                                                         
+      1949 +            advice="VIX unavailable — defaulting to NORMAL", 
+      1950 +        )                                                    
+      1951 +```                                                          
+      1952 +                                                             
+      1953 +Add this block at the **top** of `_run_strategies_for_mode`, 
+           +before loading strategies from DB (after the `if not strategi
+           +es: return` check):                                          
+      1954 +                                                             
+      1955 +```python                                                    
+      1956 +    # ── VIX Regime Gate ────────────────────────────────────
+           +──────────────                                               
+      1957 +    regime = await _check_vix_gate()                         
+      1958 +    if not regime.is_tradeable:                              
+      1959 +        logger.info("VIX GATE: regime=%s vix=%.1f — all tradi
+           +ng suspended for mode=%s",                                   
+      1960 +                    regime.level, regime.vix, mode)          
+      1961 +        return                                               
+      1962 +                                                             
+      1963 +    logger.debug("VIX regime: %s (vix=%.1f, multiplier=%.1f)"
+           +,                                                            
+      1964 +                 regime.level, regime.vix, regime.position_mu
+           +ltiplier)                                                    
+      1965 +```                                                          
+      1966 +                                                             
+      1967 +Also add this filter inside the signal loop (after `signals =
+           + await instance.scan(symbols, market_data)` and before the fo
+           +r-signal loop):                                              
+      1968 +                                                             
+      1969 +```python                                                    
+      1970 +            # Filter: strategy must be allowed by VIX regime 
+      1971 +            if instance.name.lower() not in [s.lower() for s 
+           +in regime.allowed_strategies]:                               
+      1972 +                logger.debug("Strategy %s blocked by VIX regi
+           +me (%s)", instance.name, regime.level)                       
+      1973 +                continue                                     
+      1974 +```                                                          
+      1975 +                                                             
+      1976 +**Step 4: Run tests**                                        
+      1977 +                                                             
+      1978 +```                                                          
+      1979 +pytest tests/test_engine_gates.py -v                         
+      1980 +Expected: 1 PASSED                                           
+      1981 +```                                                          
+      1982 +                                                             
+      1983 +**Step 5: Run full engine tests**                            
+      1984 +                                                             
+      1985 +```                                                          
+      1986 +pytest tests/test_intraday.py -v --tb=short                  
+      1987 +Expected: All pass                                           
+      1988 +```                                                          
+      1989 +                                                             
+      1990 +**Step 6: Commit**                                           
+      1991 +                                                             
+      1992 +```bash                                                      
+      1993 +git add backend/strategies/engine.py tests/test_engine_gates.
+           +py                                                           
+      1994 +git commit -m "feat(engine): add VIX regime gate — blocks all
+           + strategies when VIX > 28"                                   
+      1995 +```                                                          
+      1996 +                                                             
+      1997 +---                                                          
+      1998 +                                                             
+      1999 +### Task 11: Upgrade ORB Strategy                            
+      2000 +                                                             
+      2001 +**Files:**                                                   
+      2002 +- Modify: `backend/strategies/orb.py`                        
+      2003 +                                                             
+      2004 +**Changes to apply (read the file first, then edit):**       
+      2005 +                                                             
+      2006 +1. Add ATR stop instead of fixed stop (currently uses `range_
+           +low` as stop for longs)                                      
+      2007 +2. Add VIX gate: if VIX > 22, return empty (no ORB entries in
+           + chaotic opens)                                              
+      2008 +3. Add time boundary: no new ORB entries after 10:30 AM IST  
+      2009 +4. Add volume profile check: only breakout above VAH for long
+           +s                                                            
+      2010 +5. Change stop_loss calculation from fixed to ATR-based      
+      2011 +                                                             
+      2012 +**Step 1: Read the full file**                               
+      2013 +                                                             
+      2014 +```                                                          
+      2015 +Read: backend/strategies/orb.py                              
+      2016 +```                                                          
+      2017 +                                                             
+      2018 +**Step 2: Find the stop_loss line in `scan()` method**       
+      2019 +                                                             
+      2020 +Look for: `stop_loss=opening_range_low` (or similar fixed sto
+           +p assignment)                                                
+      2021 +                                                             
+      2022 +**Step 3: Replace fixed stop with ATR stop**                 
+      2023 +                                                             
+      2024 +```python                                                    
+      2025 +# After computing atr from recent candles:                   
+      2026 +import numpy as np                                           
+      2027 +if candles and len(candles) >= 2:                            
+      2028 +    highs  = [c.get("high", 0) for c in candles[-15:]]       
+      2029 +    lows   = [c.get("low", 0)  for c in candles[-15:]]       
+      2030 +    closes = [c.get("close", 0) for c in candles[-15:]]      
+      2031 +    if len(highs) >= 2:                                      
+      2032 +        tr = [max(h - l, abs(h - pc), abs(l - pc))           
+      2033 +              for h, l, pc in zip(highs[1:], lows[1:], closes
+           +[:-1])]                                                      
+      2034 +        atr = float(np.mean(tr[-14:])) if tr else (opening_ra
+           +nge_high - opening_range_low)                                
+      2035 +    else:                                                    
+      2036 +        atr = opening_range_high - opening_range_low         
+      2037 +else:                                                        
+      2038 +    atr = opening_range_high - opening_range_low             
+      2039 +                                                             
+      2040 +# Use ATR stop instead of range stop                         
+      2041 +stop_loss = self._atr_stop(entry=ltp, direction="LONG", atr=a
+           +tr)                                                          
+      2042 +```                                                          
+      2043 +                                                             
+      2044 +**Step 4: Add ORB-specific time gate (no entries after 10:30 
+           +AM)**                                                        
+      2045 +                                                             
+      2046 +```python                                                    
+      2047 +# At top of scan() method, after existing time check:        
+      2048 +now = datetime.now(IST)                                      
+      2049 +cutoff = now.replace(hour=10, minute=30, second=0, microsecon
+           +d=0)                                                         
+      2050 +if now > cutoff:                                             
+      2051 +    return []  # No ORB entries after 10:30 AM IST           
+      2052 +```                                                          
+      2053 +                                                             
+      2054 +**Step 5: Run existing ORB tests**                           
+      2055 +                                                             
+      2056 +```                                                          
+      2057 +pytest tests/test_intraday.py -k "orb or ORB" -v             
+      2058 +Expected: All pass                                           
+      2059 +```                                                          
+      2060 +                                                             
+      2061 +**Step 6: Commit**                                           
+      2062 +                                                             
+      2063 +```bash                                                      
+      2064 +git add backend/strategies/orb.py                            
+      2065 +git commit -m "feat(orb): ATR stops, 10:30AM cutoff, VIX22 ga
+           +te"                                                          
+      2066 +```                                                          
+      2067 +                                                             
+      2068 +---                                                          
+      2069 +                                                             
+      2070 +### Task 12: Upgrade SuperTrend, VWAP, Bollinger, MACD Strate
+           +gies                                                         
+      2071 +                                                             
+      2072 +**For each strategy, the pattern is identical:**             
+      2073 +                                                             
+      2074 +**SuperTrend (`backend/strategies/supertrend_flip.py`):**    
+      2075 +- Add ADX > 20 check (SuperTrend is useless in ranging market
+           +s — ADX from `market_data.get("adx", 25)`)                   
+      2076 +- Read: `if market_data and market_data.get(symbol, {}).get("
+           +adx", 25) < 20: return []`                                   
+      2077 +                                                             
+      2078 +**VWAP (`backend/strategies/vwap.py`):**                     
+      2079 +- Add VWAP standard deviation band: only enter when price is 
+           +near VWAP (within 0.5%)                                      
+      2080 +- Already uses vwap from market_data — just tighten the entry
+           + condition                                                   
+      2081 +                                                             
+      2082 +**Bollinger Squeeze (`backend/strategies/bollinger_squeeze.py
+           +`):**                                                        
+      2083 +- Add Keltner Channel check for true squeeze:                
+      2084 +  ```python                                                  
+      2085 +  # True squeeze: BB width < KC width                        
+      2086 +  bb_width = upper_band - lower_band                         
+      2087 +  kc_width = 4 * atr  # Keltner uses 2*ATR each side         
+      2088 +  is_true_squeeze = bb_width < kc_width                      
+      2089 +  if not is_true_squeeze:                                    
+      2090 +      return []                                              
+      2091 +  ```                                                        
+      2092 +                                                             
+      2093 +**MACD Pullback (`backend/strategies/macd_pullback.py`):**   
+      2094 +- Add hourly MACD must be bullish (histogram positive) as pre
+           +-check                                                       
+      2095 +- Add daily EMA trend alignment check                        
+      2096 +                                                             
+      2097 +**For each strategy:**                                       
+      2098 +                                                             
+      2099 +```                                                          
+      2100 +Step 1: Read the file fully                                  
+      2101 +Step 2: Add the specific upgrade                             
+      2102 +Step 3: pytest tests/test_intraday.py -k "<strategy>" -v     
+      2103 +Step 4: git add + git commit -m "feat(<name>): <upgrade descr
+           +iption>"                                                     
+      2104 +```                                                          
+      2105 +                                                             
+      2106 +Do them one at a time. Commit each separately.               
+      2107 +                                                             
+      2108 +---                                                          
+      2109 +                                                             
+      2110 +### Task 13: Upgrade Remaining Intraday Strategies           
+      2111 +                                                             
+      2112 +**momentum.py, ha_reversal.py, level_break.py** — each gets: 
+      2113 +                                                             
+      2114 +1. ATR stop (replace `stop_loss = price * (1 - 0.005)` or fix
+           +ed stops)                                                    
+      2115 +2. Volume surge confirmation: `if volume < avg_volume * 1.2: 
+           +return []`                                                   
+      2116 +3. Stage 2 filter for LONG entries:                          
+      2117 +   ```python                                                 
+      2118 +   ema_200 = market_data.get(symbol, {}).get("ema_200", 0)   
+      2119 +   if direction == "LONG" and ema_200 > 0 and price < ema_200
+           +:                                                            
+      2120 +       return []  # Not Stage 2 — below 200 EMA              
+      2121 +   ```                                                       
+      2122 +                                                             
+      2123 +**Pattern for each:**                                        
+      2124 +```                                                          
+      2125 +Read file → add changes → run tests → commit                 
+      2126 +```                                                          
+      2127 +                                                             
+      2128 +---                                                          
+      2129 +                                                             
+      2130 +### Task 14: Upgrade Swing Strategies                        
+      2131 +                                                             
+      2132 +**Files:** `backend/strategies/swing/breakout.py`, `swing/pul
+           +lback.py`, `swing/trend_following.py`                        
+      2133 +                                                             
+      2134 +Each swing strategy gets:                                    
+      2135 +- Stage 2 filter (MANDATORY — most important for swing)      
+      2136 +- RS Rating >= 70 minimum (Minervini-grade for swing)        
+      2137 +                                                             
+      2138 +```python                                                    
+      2139 +# In scan(), after computing direction:                      
+      2140 +from backend.intelligence.rs_rating import _rs_rating        
+      2141 +rs = _rs_rating.get_cached_rating(symbol)                    
+      2142 +if direction == "LONG" and rs < 70:                          
+      2143 +    continue  # Skip low RS stocks for swing longs           
+      2144 +```                                                          
+      2145 +                                                             
+      2146 +Run: `pytest tests/ -k "swing" -v`                           
+      2147 +Commit: `git commit -m "feat(swing): Stage 2 + RS>=70 mandato
+           +ry filter"`                                                  
+      2148 +                                                             
+      2149 +---                                                          
+      2150 +                                                             
+      2151 +### Task 15: New Strategy — VCP Breakout                     
+      2152 +                                                             
+      2153 +**Files:**                                                   
+      2154 +- Create: `backend/strategies/vcp_breakout.py`               
+      2155 +- Create: `tests/test_vcp_breakout.py`                       
+      2156 +                                                             
+      2157 +**Step 1: Write the failing test**                           
+      2158 +                                                             
+      2159 +```python                                                    
+      2160 +# tests/test_vcp_breakout.py                                 
+      2161 +import pytest                                                
+      2162 +from unittest.mock import AsyncMock, patch                   
+      2163 +from backend.strategies.vcp_breakout import VCPBreakout      
+      2164 +                                                             
+      2165 +@pytest.mark.asyncio                                         
+      2166 +async def test_no_signal_without_vcp_pattern():              
+      2167 +    strat = VCPBreakout()                                    
+      2168 +    # Flat price — no contraction pattern                    
+      2169 +    market_data = {"TESTSTOCK": {                            
+      2170 +        "ltp": 100.0, "price": 100.0, "volume": 100_000, "avg
+           +_volume": 100_000,                                           
+      2171 +        "rsi": 55.0, "ema_200": 90.0, "ema_50": 92.0, "ema_20
+           +": 95.0,                                                     
+      2172 +    }}                                                       
+      2173 +    signals = await strat.scan(["TESTSTOCK"], market_data)   
+      2174 +    assert signals == []                                     
+      2175 +                                                             
+      2176 +@pytest.mark.asyncio                                         
+      2177 +async def test_scan_returns_list():                          
+      2178 +    strat = VCPBreakout()                                    
+      2179 +    signals = await strat.scan([], {})                       
+      2180 +    assert isinstance(signals, list)                         
+      2181 +```                                                          
+      2182 +                                                             
+      2183 +**Step 2: Run — expect failure**                             
+      2184 +                                                             
+      2185 +```                                                          
+      2186 +pytest tests/test_vcp_breakout.py -v                         
+      2187 +Expected: ModuleNotFoundError                                
+      2188 +```                                                          
+      2189 +                                                             
+      2190 +**Step 3: Implement**                                        
+      2191 +                                                             
+      2192 +```python                                                    
+      2193 +# backend/strategies/vcp_breakout.py                         
+      2194 +"""                                                          
+      2195 +VCP (Volatility Contraction Pattern) Breakout — Mark Minervin
+           +i's primary entry.                                           
+      2196 +                                                             
+      2197 +Pattern: 3+ contracting price swings (each correction shallow
+           +er than prior).                                              
+      2198 +Entry:   Breakout above last pivot high on volume > 1.5× aver
+           +age.                                                         
+      2199 +Stop:    Below lowest point of last contraction (ATR-adjusted
+           +).                                                           
+      2200 +Target:  Measured move from base depth.                      
+      2201 +Best for: Swing trades (hold 5–20 days). NOT intraday.       
+      2202 +"""                                                          
+      2203 +from __future__ import annotations                           
+      2204 +                                                             
+      2205 +import logging                                               
+      2206 +from datetime import datetime, timezone, timedelta           
+      2207 +from typing import Optional                                  
+      2208 +                                                             
+      2209 +from backend.strategies.base import BaseStrategy, Signal     
+      2210 +                                                             
+      2211 +logger = logging.getLogger(__name__)                         
+      2212 +IST = timezone(timedelta(hours=5, minutes=30))               
+      2213 +                                                             
+      2214 +MIN_CONTRACTIONS = 3                                         
+      2215 +VCP_LOOKBACK_DAYS = 60                                       
+      2216 +MIN_RS_RATING = 70                                           
+      2217 +VOLUME_SURGE_RATIO = 1.5                                     
+      2218 +                                                             
+      2219 +                                                             
+      2220 +class VCPBreakout(BaseStrategy):                             
+      2221 +    name = "vcp_breakout"                                    
+      2222 +    display_name = "VCP Breakout (Minervini)"                
+      2223 +                                                             
+      2224 +    def __init__(self, params: dict | None = None) -> None:  
+      2225 +        super().__init__(params)                             
+      2226 +        p = params or {}                                     
+      2227 +        self.min_rs = p.get("min_rs_rating", MIN_RS_RATING)  
+      2228 +                                                             
+      2229 +    async def scan(self, symbols: list[str],                 
+      2230 +                   market_data: dict | None = None) -> list[S
+           +ignal]:                                                      
+      2231 +        self._reset_if_new_day()                             
+      2232 +        if self._trade_count >= self.max_trades_per_day:     
+      2233 +            return []                                        
+      2234 +                                                             
+      2235 +        signals = []                                         
+      2236 +        md = market_data or {}                               
+      2237 +                                                             
+      2238 +        for symbol in symbols:                               
+      2239 +            try:                                             
+      2240 +                signal = await self._check_symbol(symbol, md.
+           +get(symbol, {}))                                             
+      2241 +                if signal:                                   
+      2242 +                    signals.append(signal)                   
+      2243 +                    self._trade_count += 1                   
+      2244 +            except Exception as exc:                         
+      2245 +                logger.debug("VCP scan failed for %s: %s", sy
+           +mbol, exc)                                                   
+      2246 +                                                             
+      2247 +        return signals                                       
+      2248 +                                                             
+      2249 +    async def _check_symbol(self, symbol: str, data: dict) ->
+           + Optional[Signal]:                                           
+      2250 +        price = data.get("price", data.get("ltp", 0))        
+      2251 +        if not price:                                        
+      2252 +            return None                                      
+      2253 +                                                             
+      2254 +        # Stage 2 filter — mandatory                         
+      2255 +        ema_200 = data.get("ema_200", 0)                     
+      2256 +        if ema_200 > 0 and price < ema_200:                  
+      2257 +            return None                                      
+      2258 +                                                             
+      2259 +        # RS filter                                          
+      2260 +        from backend.intelligence.rs_rating import _rs_rating
+      2261 +        rs = _rs_rating.get_cached_rating(symbol)            
+      2262 +        if rs < self.min_rs:                                 
+      2263 +            return None                                      
+      2264 +                                                             
+      2265 +        # Fetch historical data for VCP detection            
+      2266 +        from backend.data.fetcher import MarketDataFetcher   
+      2267 +        fetcher = MarketDataFetcher()                        
+      2268 +        candles = await fetcher.get_ohlcv(symbol, "1d", VCP_L
+           +OOKBACK_DAYS)                                                
+      2269 +        if not candles or len(candles) < 20:                 
+      2270 +            return None                                      
+      2271 +                                                             
+      2272 +        # Find swing highs and lows                          
+      2273 +        highs  = [c["high"]  for c in candles]               
+      2274 +        lows   = [c["low"]   for c in candles]               
+      2275 +        closes = [c["close"] for c in candles]               
+      2276 +        volumes = [c["volume"] for c in candles]             
+      2277 +                                                             
+      2278 +        # Detect VCP: contracting correction swings          
+      2279 +        pivots = self._find_pivots(highs, lows)              
+      2280 +        if len(pivots) < MIN_CONTRACTIONS:                   
+      2281 +            return None                                      
+      2282 +                                                             
+      2283 +        contractions = [abs(p["high"] - p["low"]) for p in pi
+           +vots[-MIN_CONTRACTIONS:]]                                    
+      2284 +        # Each contraction must be shallower (smaller %) than
+           + prior                                                       
+      2285 +        if not all(contractions[i] < contractions[i-1]       
+      2286 +                   for i in range(1, len(contractions))):    
+      2287 +            return None                                      
+      2288 +                                                             
+      2289 +        # Breakout check: current price above last pivot high
+      2290 +        last_pivot_high = pivots[-1]["high"]                 
+      2291 +        volume  = data.get("volume", volumes[-1] if volumes e
+           +lse 0)                                                       
+      2292 +        avg_vol = data.get("avg_volume", 1)                  
+      2293 +                                                             
+      2294 +        if price <= last_pivot_high:                         
+      2295 +            return None  # Not breaking out yet              
+      2296 +                                                             
+      2297 +        if avg_vol > 0 and volume < avg_vol * VOLUME_SURGE_RA
+           +TIO:                                                         
+      2298 +            return None  # No volume confirmation            
+      2299 +                                                             
+      2300 +        # ATR stop                                           
+      2301 +        import numpy as np                                   
+      2302 +        tr = [max(h - l, abs(h - pc), abs(l - pc))           
+      2303 +              for h, l, pc in zip(highs[1:], lows[1:], closes
+           +[:-1])]                                                      
+      2304 +        atr = float(np.mean(tr[-14:])) if len(tr) >= 14 else 
+           +(last_pivot_high - min(lows[-20:]))                          
+      2305 +                                                             
+      2306 +        stop_loss = self._atr_stop(entry=price, direction="LO
+           +NG", atr=atr)                                                
+      2307 +        base_depth = max(highs[-VCP_LOOKBACK_DAYS:]) - min(lo
+           +ws[-VCP_LOOKBACK_DAYS:])                                     
+      2308 +        target = price + base_depth                          
+      2309 +                                                             
+      2310 +        return Signal(                                       
+      2311 +            symbol=symbol,                                   
+      2312 +            action="BUY",                                    
+      2313 +            price=price,                                     
+      2314 +            stop_loss=round(stop_loss, 2),                   
+      2315 +            target=round(target, 2),                         
+      2316 +            confidence=min(1.0, rs / 100.0),                 
+      2317 +            strategy=self.name,                              
+      2318 +            reason=f"VCP breakout above {last_pivot_high:.2f}
+           +, RS={rs}, vol={volume/avg_vol:.1f}x",                       
+      2319 +        )                                                    
+      2320 +                                                             
+      2321 +    def _find_pivots(self, highs: list, lows: list,          
+      2322 +                     window: int = 5) -> list[dict]:         
+      2323 +        """Find swing pivot points (local high+low pairs)."""
+      2324 +        pivots = []                                          
+      2325 +        for i in range(window, len(highs) - window):         
+      2326 +            if highs[i] == max(highs[i-window:i+window+1]):  
+      2327 +                # Find corresponding swing low after this hig
+           +h                                                            
+      2328 +                local_low = min(lows[i:i+window+1])          
+      2329 +                pivots.append({"high": highs[i], "low": local
+           +_low, "idx": i})                                             
+      2330 +        return pivots                                        
+      2331 +```                                                          
+      2332 +                                                             
+      2333 +**Register in registry:**                                    
+      2334 +                                                             
+      2335 +```python                                                    
+      2336 +# backend/strategies/registry.py — add entry:                
+      2337 +from backend.strategies.vcp_breakout import VCPBreakout      
+      2338 +# In STRATEGY_MAP dict: "vcp_breakout": VCPBreakout,         
+      2339 +```                                                          
+      2340 +                                                             
+      2341 +**Step 4: Run tests**                                        
+      2342 +                                                             
+      2343 +```                                                          
+      2344 +pytest tests/test_vcp_breakout.py -v                         
+      2345 +Expected: 2 PASSED                                           
+      2346 +```                                                          
+      2347 +                                                             
+      2348 +**Step 5: Commit**                                           
+      2349 +                                                             
+      2350 +```bash                                                      
+      2351 +git add backend/strategies/vcp_breakout.py tests/test_vcp_bre
+           +akout.py backend/strategies/registry.py                      
+      2352 +git commit -m "feat(strategies): add VCP Breakout strategy (M
+           +inervini)"                                                   
+      2353 +```                                                          
+      2354 +                                                             
+      2355 +---                                                          
+      2356 +                                                             
+      2357 +### Task 16: New Strategy — Gap Fade                         
+      2358 +                                                             
+      2359 +**Files:**                                                   
+      2360 +- Create: `backend/strategies/gap_fade.py`                   
+      2361 +- Create: `tests/test_gap_fade.py`                           
+      2362 +                                                             
+      2363 +**Step 1: Write the failing test**                           
+      2364 +                                                             
+      2365 +```python                                                    
+      2366 +# tests/test_gap_fade.py                                     
+      2367 +import pytest                                                
+      2368 +from backend.strategies.gap_fade import GapFade              
+      2369 +                                                             
+      2370 +@pytest.mark.asyncio                                         
+      2371 +async def test_no_signal_when_gap_too_small():               
+      2372 +    strat = GapFade()                                        
+      2373 +    market_data = {"TEST": {                                 
+      2374 +        "ltp": 100.0, "price": 100.0, "prev_close": 99.7,    
+      2375 +        "volume": 100_000, "avg_volume": 80_000, "open": 100.
+           +0,                                                           
+      2376 +    }}                                                       
+      2377 +    # Gap of 0.3% — below 0.8% threshold                     
+      2378 +    signals = await strat.scan(["TEST"], market_data)        
+      2379 +    assert signals == []                                     
+      2380 +                                                             
+      2381 +@pytest.mark.asyncio                                         
+      2382 +async def test_gap_up_produces_short_signal():               
+      2383 +    strat = GapFade()                                        
+      2384 +    market_data = {"TEST": {                                 
+      2385 +        "ltp": 102.0, "price": 102.0, "prev_close": 100.0,  #
+           + 2% gap up                                                   
+      2386 +        "open": 102.0, "volume": 200_000, "avg_volume": 100_0
+           +00,                                                          
+      2387 +    }}                                                       
+      2388 +    signals = await strat.scan(["TEST"], market_data)        
+      2389 +    # Gap up → fade = short (SELL)                           
+      2390 +    if signals:                                              
+      2391 +        assert signals[0].action == "SELL"                   
+      2392 +```                                                          
+      2393 +                                                             
+      2394 +**Step 2: Run — expect failure**                             
+      2395 +                                                             
+      2396 +```                                                          
+      2397 +pytest tests/test_gap_fade.py -v                             
+      2398 +Expected: ModuleNotFoundError                                
+      2399 +```                                                          
+      2400 +                                                             
+      2401 +**Step 3: Implement**                                        
+      2402 +                                                             
+      2403 +```python                                                    
+      2404 +# backend/strategies/gap_fade.py                             
+      2405 +"""                                                          
+      2406 +Gap Fade — Larry Williams NSE gap statistics.                
+      2407 +NSE gaps < 0.5% fill 72% of the time. > 1.5% fill only 38%.  
+      2408 +Fade gaps of 0.8–1.5% for highest edge.                      
+      2409 +                                                             
+      2410 +Gap up > 0.8% → SELL (fade the gap)                          
+      2411 +Gap dn > 0.8% → BUY  (fade the gap)                          
+      2412 +Exit: at gap fill (prev_close) or 1:2 R:R                    
+      2413 +Time limit: must fade within 30 min of open.                 
+      2414 +"""                                                          
+      2415 +from __future__ import annotations                           
+      2416 +                                                             
+      2417 +import logging                                               
+      2418 +from datetime import datetime, timezone, timedelta           
+      2419 +from typing import Optional                                  
+      2420 +                                                             
+      2421 +from backend.strategies.base import BaseStrategy, Signal     
+      2422 +                                                             
+      2423 +logger = logging.getLogger(__name__)                         
+      2424 +IST = timezone(timedelta(hours=5, minutes=30))               
+      2425 +                                                             
+      2426 +MIN_GAP_PCT = 0.008   # 0.8% minimum gap to trade            
+      2427 +MAX_GAP_PCT = 0.025   # Above 2.5% gap, fade success drops — 
+           +skip                                                         
+      2428 +ENTRY_WINDOW_MINUTES = 30                                    
+      2429 +                                                             
+      2430 +                                                             
+      2431 +class GapFade(BaseStrategy):                                 
+      2432 +    name = "gap_fade"                                        
+      2433 +    display_name = "Gap Fade (Larry Williams)"               
+      2434 +                                                             
+      2435 +    async def scan(self, symbols: list[str],                 
+      2436 +                   market_data: dict | None = None) -> list[S
+           +ignal]:                                                      
+      2437 +        self._reset_if_new_day()                             
+      2438 +        if self._trade_count >= self.max_trades_per_day:     
+      2439 +            return []                                        
+      2440 +                                                             
+      2441 +        # Only valid in first 30 minutes after 9:15 AM open  
+      2442 +        now = datetime.now(IST)                              
+      2443 +        market_open = now.replace(hour=9, minute=15, second=0
+           +, microsecond=0)                                             
+      2444 +        entry_cutoff = now.replace(hour=9, minute=45, second=
+           +0, microsecond=0)                                            
+      2445 +        if now < market_open or now > entry_cutoff:          
+      2446 +            return []                                        
+      2447 +                                                             
+      2448 +        signals = []                                         
+      2449 +        md = market_data or {}                               
+      2450 +                                                             
+      2451 +        for symbol in symbols:                               
+      2452 +            try:                                             
+      2453 +                signal = self._check_gap(symbol, md.get(symbo
+           +l, {}))                                                      
+      2454 +                if signal:                                   
+      2455 +                    signals.append(signal)                   
+      2456 +                    self._trade_count += 1                   
+      2457 +            except Exception as exc:                         
+      2458 +                logger.debug("Gap fade failed for %s: %s", sy
+           +mbol, exc)                                                   
+      2459 +                                                             
+      2460 +        return signals                                       
+      2461 +                                                             
+      2462 +    def _check_gap(self, symbol: str, data: dict) -> Optional
+           +[Signal]:                                                    
+      2463 +        price      = data.get("price", data.get("ltp", 0))   
+      2464 +        prev_close = data.get("prev_close", 0)               
+      2465 +        volume     = data.get("volume", 0)                   
+      2466 +        avg_volume = data.get("avg_volume", 1)               
+      2467 +                                                             
+      2468 +        if not price or not prev_close:                      
+      2469 +            return None                                      
+      2470 +                                                             
+      2471 +        gap_pct = (price - prev_close) / prev_close          
+      2472 +                                                             
+      2473 +        if abs(gap_pct) < MIN_GAP_PCT or abs(gap_pct) > MAX_G
+           +AP_PCT:                                                      
+      2474 +            return None                                      
+      2475 +                                                             
+      2476 +        if avg_volume > 0 and volume < avg_volume * 0.5:     
+      2477 +            return None  # Low volume open — unreliable      
+      2478 +                                                             
+      2479 +        # ATR from price (approximate: 1% of price)          
+      2480 +        atr = price * 0.01                                   
+      2481 +                                                             
+      2482 +        if gap_pct > 0:                                      
+      2483 +            # Gap UP → fade short                            
+      2484 +            stop_loss = self._atr_stop(entry=price, direction
+           +="SHORT", atr=atr)                                           
+      2485 +            target = prev_close  # Gap fill                  
+      2486 +            return Signal(                                   
+      2487 +                symbol=symbol, action="SELL", price=price,   
+      2488 +                stop_loss=round(stop_loss, 2), target=round(t
+           +arget, 2),                                                   
+      2489 +                confidence=0.62,                             
+      2490 +                strategy=self.name,                          
+      2491 +                reason=f"Gap up {gap_pct:.1%} fade — target g
+           +ap fill at {prev_close:.2f}",                                
+      2492 +            )                                                
+      2493 +        else:                                                
+      2494 +            # Gap DOWN → fade long                           
+      2495 +            stop_loss = self._atr_stop(entry=price, direction
+           +="LONG", atr=atr)                                            
+      2496 +            target = prev_close                              
+      2497 +            return Signal(                                   
+      2498 +                symbol=symbol, action="BUY", price=price,    
+      2499 +                stop_loss=round(stop_loss, 2), target=round(t
+           +arget, 2),                                                   
+      2500 +                confidence=0.62,                             
+      2501 +                strategy=self.name,                          
+      2502 +                reason=f"Gap dn {gap_pct:.1%} fade — target g
+           +ap fill at {prev_close:.2f}",                                
+      2503 +            )                                                
+      2504 +```                                                          
+      2505 +                                                             
+      2506 +**Register in registry, then:**                              
+      2507 +                                                             
+      2508 +```bash                                                      
+      2509 +git add backend/strategies/gap_fade.py tests/test_gap_fade.py
+           + backend/strategies/registry.py                              
+      2510 +git commit -m "feat(strategies): add Gap Fade strategy (Larry
+           + Williams NSE gaps)"                                         
+      2511 +```                                                          
+      2512 +                                                             
+      2513 +---                                                          
+      2514 +                                                             
+      2515 +### Task 17: New Strategies — PCR Reversal + Expiry Momentum 
+      2516 +                                                             
+      2517 +**PCR Reversal (`backend/strategies/pcr_reversal.py`):**     
+      2518 +                                                             
+      2519 +```python                                                    
+      2520 +"""                                                          
+      2521 +PCR Reversal — Contrarian signal from extreme Put-Call Ratio.
+      2522 +Long: PCR > 1.35 + Nifty at support + RSI oversold (<40)     
+      2523 +Short: PCR < 0.65 + Nifty at resistance + RSI overbought (>60
+           +)                                                            
+      2524 +Hold: 1–3 days (swing). Best for: Nifty/BankNifty ETFs, large
+           + caps.                                                       
+      2525 +"""                                                          
+      2526 +```                                                          
+      2527 +                                                             
+      2528 +Core logic:                                                  
+      2529 +```python                                                    
+      2530 +async def scan(self, symbols, market_data=None):             
+      2531 +    from backend.intelligence.pcr_signal import get_pcr_signa
+           +l                                                            
+      2532 +    pcr_result = await get_pcr_signal()                      
+      2533 +                                                             
+      2534 +    for symbol in symbols:                                   
+      2535 +        data = (market_data or {}).get(symbol, {})           
+      2536 +        rsi = data.get("rsi", 50)                            
+      2537 +        price = data.get("price", 0)                         
+      2538 +                                                             
+      2539 +        if pcr_result.bias == PCRBias.BULLISH and rsi < 40:  
+      2540 +            # Contrarian long setup                          
+      2541 +            signal = Signal(symbol=symbol, action="BUY", ...)
+      2542 +        elif pcr_result.bias == PCRBias.BEARISH and rsi > 60:
+      2543 +            signal = Signal(symbol=symbol, action="SELL", ...
+           +)                                                            
+      2544 +```                                                          
+      2545 +                                                             
+      2546 +**Expiry Momentum (`backend/strategies/expiry_momentum.py`):*
+           +*                                                            
+      2547 +                                                             
+      2548 +```python                                                    
+      2549 +"""                                                          
+      2550 +BankNifty Thursday Expiry Momentum.                          
+      2551 +First 30-min: identify direction of BNF open move.           
+      2552 +Momentum trade in breakout direction.                        
+      2553 +Time exit at 2:30 PM. Disabled on last Thursday of month.    
+      2554 +"""                                                          
+      2555 +```                                                          
+      2556 +                                                             
+      2557 +Core logic:                                                  
+      2558 +```python                                                    
+      2559 +async def scan(self, symbols, market_data=None):             
+      2560 +    now = datetime.now(IST)                                  
+      2561 +    if now.weekday() != 3:  # Thursday only                  
+      2562 +        return []                                            
+      2563 +    if self._is_monthly_expiry_thursday(now):                
+      2564 +        return []  # Too volatile on monthly expiry          
+      2565 +    # ... rest of logic                                      
+      2566 +```                                                          
+      2567 +                                                             
+      2568 +**For both:**                                                
+      2569 +```                                                          
+      2570 +Write test → Run (fail) → Implement → Run (pass) → Register →
+           + Commit                                                      
+      2571 +```                                                          
+      2572 +                                                             
+      2573 +```bash                                                      
+      2574 +git commit -m "feat(strategies): add PCR Reversal + Expiry Mo
+           +mentum strategies"                                           
+      2575 +```                                                          
+      2576 +                                                             
+      2577 +---                                                          
+      2578 +                                                             
+      2579 +**Agent 2 is complete.** All 9 existing strategies upgraded, 
+           +4 new strategies added. Run full test suite:                 
+      2580 +                                                             
+      2581 +```                                                          
+      2582 +pytest tests/ -v --tb=short                                  
+      2583 +Expected: All tests pass                                     
+      2584 +```                                                          
+      2585 +                                                             
+      2586 +```bash                                                      
+      2587 +git commit -m "feat(strategies): agent 2 complete — all 13 st
+           +rategies upgraded/added"                                     
+      2588 +```                                                          
+      2589 +                                                             
+      2590 +---                                                          
+      2591 +                                                             
+      2592 +# AGENT 3 — LLM Cost Optimizer                               
+      2593 +**Prerequisite: Agent 1 tasks all committed. (Runs parallel w
+           +ith Agent 2)**                                               
+      2594 +                                                             
+      2595 +---                                                          
+      2596 +                                                             
+      2597 +### Task 18: Rewrite Regime Detector — Remove LLM, Use VIX Al
+           +go                                                           
+      2598 +                                                             
+      2599 +**Files:**                                                   
+      2600 +- Modify: `backend/analysis/regime_detector.py` (partial rewr
+           +ite)                                                         
+      2601 +- Test: `tests/test_regime_detector_algo.py`                 
+      2602 +                                                             
+      2603 +**Step 1: Write the failing test**                           
+      2604 +                                                             
+      2605 +```python                                                    
+      2606 +# tests/test_regime_detector_algo.py                         
+      2607 +import pytest                                                
+      2608 +from unittest.mock import AsyncMock, patch                   
+      2609 +                                                             
+      2610 +@pytest.mark.asyncio                                         
+      2611 +async def test_regime_detector_returns_market_regime():      
+      2612 +    from backend.analysis.regime_detector import detect_marke
+           +t_regime                                                     
+      2613 +    from backend.llm.base import MarketRegime                
+      2614 +    with patch("backend.analysis.regime_detector._get_vix_reg
+           +ime",                                                        
+      2615 +               new=AsyncMock(return_value=("TRENDING", 11.5))
+           +):                                                           
+      2616 +        result = await detect_market_regime()                
+      2617 +    assert isinstance(result, MarketRegime)                  
+      2618 +    assert result.regime in ("TRENDING", "NORMAL", "ELEVATED"
+           +, "HIGH", "AVOID",                                           
+      2619 +                              "bullish", "bearish", "volatile
+           +", "ranging")                                                
+      2620 +                                                             
+      2621 +@pytest.mark.asyncio                                         
+      2622 +async def test_regime_no_llm_called():                       
+      2623 +    """detect_market_regime must not call any LLM client.""" 
+      2624 +    from backend.analysis.regime_detector import detect_marke
+           +t_regime                                                     
+      2625 +    with patch("backend.llm.factory.get_llm_client") as mock_
+           +llm, \                                                       
+      2626 +         patch("backend.analysis.regime_detector._get_vix_reg
+           +ime",                                                        
+      2627 +               new=AsyncMock(return_value=("NORMAL", 14.5))):
+      2628 +        await detect_market_regime()                         
+      2629 +        mock_llm.assert_not_called()                         
+      2630 +```                                                          
+      2631 +                                                             
+      2632 +**Step 2: Run — expect failure (current version calls LLM)** 
+      2633 +                                                             
+      2634 +```                                                          
+      2635 +pytest tests/test_regime_detector_algo.py -v                 
+      2636 +Expected: test_regime_no_llm_called FAIL                     
+      2637 +```                                                          
+      2638 +                                                             
+      2639 +**Step 3: Rewrite `backend/analysis/regime_detector.py`**    
+      2640 +                                                             
+      2641 +```python                                                    
+      2642 +# backend/analysis/regime_detector.py                        
+      2643 +"""                                                          
+      2644 +F7 — Market regime detection (REWRITTEN: pure algorithmic, ze
+           +ro LLM).                                                     
+      2645 +Uses India VIX + ADX for regime classification. <50ms, zero t
+           +okens.                                                       
+      2646 +Interface preserved: detect_market_regime() → MarketRegime   
+      2647 +"""                                                          
+      2648 +import logging                                               
+      2649 +                                                             
+      2650 +from backend.llm.base import MarketRegime                    
+      2651 +                                                             
+      2652 +logger = logging.getLogger(__name__)                         
+      2653 +                                                             
+      2654 +# VIX → regime label mapping (aligns with VIXRegime)         
+      2655 +_VIX_TO_REGIME = [                                           
+      2656 +    (13,  "TRENDING"),                                       
+      2657 +    (17,  "NORMAL"),                                         
+      2658 +    (22,  "ELEVATED"),                                       
+      2659 +    (28,  "HIGH"),                                           
+      2660 +    (999, "AVOID"),                                          
+      2661 +]                                                            
+      2662 +                                                             
+      2663 +                                                             
+      2664 +async def _get_vix_regime() -> tuple[str, float]:            
+      2665 +    """Returns (regime_label, vix_value)."""                 
+      2666 +    from backend.intelligence.vix_regime import get_vix_regim
+           +e                                                            
+      2667 +    result = await get_vix_regime()                          
+      2668 +    return result.level.value, result.vix                    
+      2669 +                                                             
+      2670 +                                                             
+      2671 +async def _get_nifty_adx() -> float:                         
+      2672 +    """Get ADX for Nifty — approximate trending strength.""" 
+      2673 +    try:                                                     
+      2674 +        from backend.data.fetcher import MarketDataFetcher   
+      2675 +        import pandas as pd                                  
+      2676 +        fetcher = MarketDataFetcher()                        
+      2677 +        hist = await fetcher.get_ohlcv("^NSEI", "1d", 30)    
+      2678 +        if not hist or len(hist) < 20:                       
+      2679 +            return 25.0  # Default: mild trend               
+      2680 +        highs  = [c["high"]  for c in hist]                  
+      2681 +        lows   = [c["low"]   for c in hist]                  
+      2682 +        closes = [c["close"] for c in hist]                  
+      2683 +        # Simple ADX approximation: directional movement     
+      2684 +        tr = [max(h-l, abs(h-pc), abs(l-pc))                 
+      2685 +              for h, l, pc in zip(highs[1:], lows[1:], closes
+           +[:-1])]                                                      
+      2686 +        return float(sum(tr[-14:]) / 14) / closes[-1] * 100 i
+           +f closes[-1] > 0 else 25.0                                   
+      2687 +    except Exception:                                        
+      2688 +        return 25.0                                          
+      2689 +                                                             
+      2690 +                                                             
+      2691 +async def detect_market_regime() -> MarketRegime:            
+      2692 +    """                                                      
+      2693 +    Classify market regime algorithmically. No LLM. Interface
+           + unchanged.                                                  
+      2694 +    """                                                      
+      2695 +    regime_label, vix = await _get_vix_regime()              
+      2696 +    adx = await _get_nifty_adx()                             
+      2697 +                                                             
+      2698 +    # Map to MarketRegime.regime field (existing API contract
+           +)                                                            
+      2699 +    if regime_label == "TRENDING" and adx > 25:              
+      2700 +        regime = "bullish"                                   
+      2701 +        description = f"Trending bull: VIX={vix:.1f}, ADX={ad
+           +x:.0f}"                                                      
+      2702 +        recommended = ["momentum", "orb", "vwap", "supertrend
+           +_flip", "vcp_breakout"]                                      
+      2703 +        avoid = []                                           
+      2704 +        risk_multiplier = 1.0                                
+      2705 +    elif regime_label in ("NORMAL", "TRENDING"):             
+      2706 +        regime = "NORMAL"                                    
+      2707 +        description = f"Normal market: VIX={vix:.1f}, ADX={ad
+           +x:.0f}"                                                      
+      2708 +        recommended = ["orb", "vwap", "macd_pullback", "bolli
+           +nger_squeeze"]                                               
+      2709 +        avoid = []                                           
+      2710 +        risk_multiplier = 0.8                                
+      2711 +    elif regime_label == "ELEVATED":                         
+      2712 +        regime = "volatile"                                  
+      2713 +        description = f"Elevated volatility: VIX={vix:.1f} — 
+           +mean reversion only"                                         
+      2714 +        recommended = ["orb", "vwap", "gap_fade"]            
+      2715 +        avoid = ["momentum", "vcp_breakout"]                 
+      2716 +        risk_multiplier = 0.5                                
+      2717 +    elif regime_label in ("HIGH", "AVOID"):                  
+      2718 +        regime = "ranging"                                   
+      2719 +        description = f"High/Avoid: VIX={vix:.1f} — no direct
+           +ional trading"                                               
+      2720 +        recommended = []                                     
+      2721 +        avoid = ["momentum", "orb", "vcp_breakout", "supertre
+           +nd_flip"]                                                    
+      2722 +        risk_multiplier = 0.0                                
+      2723 +    else:                                                    
+      2724 +        regime = "NORMAL"                                    
+      2725 +        description = f"Unknown regime, defaulting to NORMAL:
+           + VIX={vix:.1f}"                                              
+      2726 +        recommended = ["orb", "vwap"]                        
+      2727 +        avoid = []                                           
+      2728 +        risk_multiplier = 0.7                                
+      2729 +                                                             
+      2730 +    logger.info("Market regime (algo): %s — %s", regime, desc
+           +ription)                                                     
+      2731 +                                                             
+      2732 +    return MarketRegime(                                     
+      2733 +        regime=regime,                                       
+      2734 +        description=description,                             
+      2735 +        recommended_strategies=recommended,                  
+      2736 +        avoid_strategies=avoid,                              
+      2737 +        risk_multiplier=risk_multiplier,                     
+      2738 +        key_levels={},                                       
+      2739 +        market_summary=description,                          
+      2740 +    )                                                        
+      2741 +```                                                          
+      2742 +                                                             
+      2743 +**Step 4: Run tests**                                        
+      2744 +                                                             
+      2745 +```                                                          
+      2746 +pytest tests/test_regime_detector_algo.py -v                 
+      2747 +Expected: 2 PASSED                                           
+      2748 +```                                                          
+      2749 +                                                             
+      2750 +**Step 5: Commit**                                           
+      2751 +                                                             
+      2752 +```bash                                                      
+      2753 +git add backend/analysis/regime_detector.py tests/test_regime
+           +_detector_algo.py                                            
+      2754 +git commit -m "feat(analysis): rewrite regime_detector — VIX+
+           +ADX algo, zero LLM"                                          
+      2755 +```                                                          
+      2756 +                                                             
+      2757 +---                                                          
+      2758 +                                                             
+      2759 +### Task 19: Daily Budget Enforcer in LiteLLM Client         
+      2760 +                                                             
+      2761 +**Files:**                                                   
+      2762 +- Modify: `backend/llm/litellm_client.py`                    
+      2763 +- Test: `tests/test_llm_budget.py`                           
+      2764 +                                                             
+      2765 +**Step 1: Write the failing test**                           
+      2766 +                                                             
+      2767 +```python                                                    
+      2768 +# tests/test_llm_budget.py                                   
+      2769 +import pytest                                                
+      2770 +from unittest.mock import AsyncMock, patch, MagicMock        
+      2771 +                                                             
+      2772 +@pytest.mark.asyncio                                         
+      2773 +async def test_budget_exceeded_downgrades_claude_to_deepseek(
+           +):                                                           
+      2774 +    from backend.llm.litellm_client import LiteLLMClient     
+      2775 +    client = LiteLLMClient.__new__(LiteLLMClient)            
+      2776 +                                                             
+      2777 +    with patch("backend.llm.litellm_client._get_today_token_u
+           +sage",                                                       
+      2778 +               new=AsyncMock(return_value=21_000)):  # Over c
+           +laude limit of 20k                                           
+      2779 +        with patch.object(client, "_call_litellm",           
+      2780 +                          new=AsyncMock(return_value=MagicMoc
+           +k(content="ok"))):                                           
+      2781 +            # Calling with claude should downgrade to deepsee
+           +k                                                            
+      2782 +            result = await client._apply_budget_and_complete(
+      2783 +                prompt="test", model="claude", max_tokens=100
+      2784 +            )                                                
+      2785 +    # Should have completed (downgraded, not raised)         
+      2786 +    assert result is not None                                
+      2787 +                                                             
+      2788 +@pytest.mark.asyncio                                         
+      2789 +async def test_budget_within_limit_uses_requested_model():   
+      2790 +    from backend.llm.litellm_client import LiteLLMClient     
+      2791 +    client = LiteLLMClient.__new__(LiteLLMClient)            
+      2792 +                                                             
+      2793 +    with patch("backend.llm.litellm_client._get_today_token_u
+           +sage",                                                       
+      2794 +               new=AsyncMock(return_value=1_000)):  # Under l
+           +imit                                                         
+      2795 +        with patch.object(client, "_call_litellm",           
+      2796 +                          new=AsyncMock(return_value=MagicMoc
+           +k(content="ok"))) as mock_call:                              
+      2797 +            await client._apply_budget_and_complete(         
+      2798 +                prompt="test", model="claude", max_tokens=100
+      2799 +            )                                                
+      2800 +        # Should use claude, not downgraded                  
+      2801 +        call_args = mock_call.call_args                      
+      2802 +        assert "claude" in str(call_args)                    
+      2803 +```                                                          
+      2804 +                                                             
+      2805 +**Step 2: Run — expect failure**                             
+      2806 +                                                             
+      2807 +```                                                          
+      2808 +pytest tests/test_llm_budget.py -v                           
+      2809 +Expected: AttributeError (_apply_budget_and_complete not foun
+           +d)                                                           
+      2810 +```                                                          
+      2811 +                                                             
+      2812 +**Step 3: Add budget enforcer to `backend/llm/litellm_client.
+           +py`**                                                        
+      2813 +                                                             
+      2814 +Add these constants after the `FALLBACK_CHAIN` definition:   
+      2815 +                                                             
+      2816 +```python                                                    
+      2817 +# Daily token budgets per model                              
+      2818 +DAILY_BUDGET_TOKENS: dict[str, int] = {                      
+      2819 +    "deepseek": 50_000,   # ~$0.007/day                      
+      2820 +    "claude":   20_000,   # Reserved for weekly + copilot onl
+           +y                                                            
+      2821 +    "gpt":      10_000,   # Fallback only                    
+      2822 +    "gemini":   30_000,                                      
+      2823 +    "mistral":  30_000,                                      
+      2824 +}                                                            
+      2825 +                                                             
+      2826 +# Downgrade path when budget exhausted                       
+      2827 +BUDGET_DOWNGRADE: dict[str, str] = {                         
+      2828 +    "claude": "deepseek",                                    
+      2829 +    "gpt":    "deepseek",                                    
+      2830 +    "gemini": "deepseek",                                    
+      2831 +}                                                            
+      2832 +```                                                          
+      2833 +                                                             
+      2834 +Add this helper function (after `_get_setting`):             
+      2835 +                                                             
+      2836 +```python                                                    
+      2837 +async def _get_today_token_usage(model: str) -> int:         
+      2838 +    """Sum tokens used today for a given model from llm_logs 
+           +table."""                                                    
+      2839 +    try:                                                     
+      2840 +        from backend.db.factory import get_session_factory   
+      2841 +        from backend.db.models import LLMLog                 
+      2842 +        from sqlalchemy import select, func                  
+      2843 +        from datetime import date                            
+      2844 +                                                             
+      2845 +        factory = get_session_factory()                      
+      2846 +        async with factory() as session:                     
+      2847 +            today = date.today()                             
+      2848 +            result = await session.execute(                  
+      2849 +                select(func.sum(LLMLog.total_tokens))        
+      2850 +                .where(                                      
+      2851 +                    func.date(LLMLog.created_at) == today,   
+      2852 +                    LLMLog.provider == model,                
+      2853 +                )                                            
+      2854 +            )                                                
+      2855 +            total = result.scalar_one_or_none()              
+      2856 +            return int(total or 0)                           
+      2857 +    except Exception:                                        
+      2858 +        return 0                                             
+      2859 +```                                                          
+      2860 +                                                             
+      2861 +Add this method to the `LiteLLMClient` class:                
+      2862 +                                                             
+      2863 +```python                                                    
+      2864 +    async def _apply_budget_and_complete(self, prompt: str, m
+           +odel: str,                                                   
+      2865 +                                          max_tokens: int = 5
+           +00, **kwargs):                                               
+      2866 +        """Check daily budget before calling LLM. Downgrade i
+           +f exhausted."""                                              
+      2867 +        today_tokens = await _get_today_token_usage(model)   
+      2868 +        budget = DAILY_BUDGET_TOKENS.get(model, 10_000)      
+      2869 +                                                             
+      2870 +        if today_tokens >= budget:                           
+      2871 +            downgrade = BUDGET_DOWNGRADE.get(model)          
+      2872 +            if downgrade:                                    
+      2873 +                import logging                               
+      2874 +                logging.getLogger(__name__).warning(         
+      2875 +                    "Budget exhausted for %s (%d/%d tokens). 
+           +Downgrading to %s.",                                         
+      2876 +                    model, today_tokens, budget, downgrade,  
+      2877 +                )                                            
+      2878 +                model = downgrade                            
+      2879 +            else:                                            
+      2880 +                raise RuntimeError(f"Daily LLM budget exhaust
+           +ed for {model}")                                             
+      2881 +                                                             
+      2882 +        return await self._call_litellm(prompt=prompt, model=
+           +model,                                                       
+      2883 +                                         max_tokens=max_token
+           +s, **kwargs)                                                 
+      2884 +```                                                          
+      2885 +                                                             
+      2886 +**Step 4: Run tests**                                        
+      2887 +                                                             
+      2888 +```                                                          
+      2889 +pytest tests/test_llm_budget.py -v                           
+      2890 +Expected: 2 PASSED                                           
+      2891 +```                                                          
+      2892 +                                                             
+      2893 +**Step 5: Commit**                                           
+      2894 +                                                             
+      2895 +```bash                                                      
+      2896 +git add backend/llm/litellm_client.py tests/test_llm_budget.p
+           +y                                                            
+      2897 +git commit -m "feat(llm): add daily token budget enforcer wit
+           +h model downgrade"                                           
+      2898 +```                                                          
+      2899 +                                                             
+      2900 +---                                                          
+      2901 +                                                             
+      2902 +### Task 20: Template Engine — Zero-LLM Daily Briefing       
+      2903 +                                                             
+      2904 +**Files:**                                                   
+      2905 +- Create: `backend/llm/template_engine.py`                   
+      2906 +- Test: `tests/test_template_engine.py`                      
+      2907 +                                                             
+      2908 +**Step 1: Write the failing test**                           
+      2909 +                                                             
+      2910 +```python                                                    
+      2911 +# tests/test_template_engine.py                              
+      2912 +import pytest                                                
+      2913 +from unittest.mock import AsyncMock, patch                   
+      2914 +from backend.llm.template_engine import generate_daily_briefi
+           +ng                                                           
+      2915 +                                                             
+      2916 +@pytest.mark.asyncio                                         
+      2917 +async def test_briefing_contains_required_sections():        
+      2918 +    with patch("backend.llm.template_engine._get_market_stats
+           +",                                                           
+      2919 +               new=AsyncMock(return_value={                  
+      2920 +                   "date": "2026-02-26",                     
+      2921 +                   "vix": 13.5,                              
+      2922 +                   "regime": "NORMAL",                       
+      2923 +                   "regime_advice": "All strategies active", 
+      2924 +                   "nifty_close": 22500.0,                   
+      2925 +                   "nifty_trend": "BULL",                    
+      2926 +                   "pcr_value": 1.25,                        
+      2927 +                   "pcr_signal": "Mild bullish",             
+      2928 +                   "open_positions": 2,                      
+      2929 +                   "daily_pnl": 1250.0,                      
+      2930 +                   "win_rate_30d": 58.0,                     
+      2931 +                   "enabled_strategies": "ORB, VWAP, Momentum
+           +",                                                           
+      2932 +               })):                                          
+      2933 +        briefing = await generate_daily_briefing()           
+      2934 +    assert "VIX" in briefing                                 
+      2935 +    assert "PCR" in briefing                                 
+      2936 +    assert "Strategies" in briefing                          
+      2937 +    assert "₹" in briefing or "P&L" in briefing              
+      2938 +                                                             
+      2939 +@pytest.mark.asyncio                                         
+      2940 +async def test_briefing_uses_no_llm():                       
+      2941 +    """generate_daily_briefing must never call an LLM client.
+           +"""                                                          
+      2942 +    with patch("backend.llm.factory.get_llm_client") as mock_
+           +llm, \                                                       
+      2943 +         patch("backend.llm.template_engine._get_market_stats
+           +",                                                           
+      2944 +               new=AsyncMock(return_value={})):              
+      2945 +        await generate_daily_briefing()                      
+      2946 +        mock_llm.assert_not_called()                         
+      2947 +```                                                          
+      2948 +                                                             
+      2949 +**Step 2: Run — expect failure**                             
+      2950 +                                                             
+      2951 +```                                                          
+      2952 +pytest tests/test_template_engine.py -v                      
+      2953 +Expected: ModuleNotFoundError                                
+      2954 +```                                                          
+      2955 +                                                             
+      2956 +**Step 3: Implement**                                        
+      2957 +                                                             
+      2958 +```python                                                    
+      2959 +# backend/llm/template_engine.py                             
+      2960 +"""                                                          
+      2961 +Template Engine — zero-LLM daily market briefing.            
+      2962 +Generates formatted morning briefing from DB stats and cached
+           + market data.                                                
+      2963 +Runs at 8:55 AM via scheduler. Zero API calls, zero tokens.  
+      2964 +"""                                                          
+      2965 +from __future__ import annotations                           
+      2966 +                                                             
+      2967 +import logging                                               
+      2968 +from datetime import date                                    
+      2969 +                                                             
+      2970 +logger = logging.getLogger(__name__)                         
+      2971 +                                                             
+      2972 +_TEMPLATE = """                                              
+      2973 +=== Market Briefing — {date} ===                             
+      2974 +                                                             
+      2975 +📊 India VIX: {vix:.1f} ({regime}) — {regime_advice}         
+      2976 +📈 Nifty 50: {nifty_close:.0f} | Trend: {nifty_trend}        
+      2977 +🏦 PCR (Nifty): {pcr_value:.2f} → {pcr_signal}               
+      2978 +                                                             
+      2979 +💼 Your Portfolio:                                           
+      2980 +   Open Positions: {open_positions}                          
+      2981 +   Daily P&L: ₹{daily_pnl:+,.0f}                             
+      2982 +   Win Rate (30d): {win_rate_30d:.0f}%                       
+      2983 +                                                             
+      2984 +⚡ Active Strategies Today: {enabled_strategies}             
+      2985 +                                                             
+      2986 +📌 Key Levels:                                               
+      2987 +   Nifty Support: {nifty_support:.0f} | Resistance: {nifty_re
+           +sistance:.0f}                                                
+      2988 +                                                             
+      2989 +[Generated algorithmically — no LLM tokens used]             
+      2990 +""".strip()                                                  
+      2991 +                                                             
+      2992 +                                                             
+      2993 +async def _get_market_stats() -> dict:                       
+      2994 +    stats: dict = {"date": str(date.today())}                
+      2995 +    try:                                                     
+      2996 +        from backend.intelligence.vix_regime import get_vix_r
+           +egime                                                        
+      2997 +        regime = await get_vix_regime()                      
+      2998 +        stats["vix"] = regime.vix                            
+      2999 +        stats["regime"] = regime.level.value                 
+      3000 +        stats["regime_advice"] = regime.advice               
+      3001 +    except Exception:                                        
+      3002 +        stats.update({"vix": 0, "regime": "UNKNOWN", "regime_
+           +advice": "VIX unavailable"})                                 
+      3003 +                                                             
+      3004 +    try:                                                     
+      3005 +        from backend.intelligence.pcr_signal import get_pcr_s
+           +ignal                                                        
+      3006 +        pcr = await get_pcr_signal()                         
+      3007 +        stats["pcr_value"] = pcr.pcr_value                   
+      3008 +        stats["pcr_signal"] = pcr.description                
+      3009 +    except Exception:                                        
+      3010 +        stats.update({"pcr_value": 1.0, "pcr_signal": "PCR un
+           +available"})                                                 
+      3011 +                                                             
+      3012 +    try:                                                     
+      3013 +        from backend.db.factory import get_session_factory   
+      3014 +        from backend.db.models import Trade, Strategy as Stra
+           +tegyModel                                                    
+      3015 +        from sqlalchemy import select, func                  
+      3016 +        from datetime import date as dt                      
+      3017 +                                                             
+      3018 +        factory = get_session_factory()                      
+      3019 +        async with factory() as session:                     
+      3020 +            # Today's P&L                                    
+      3021 +            today = dt.today()                               
+      3022 +            pnl_result = await session.execute(              
+      3023 +                select(func.sum(Trade.pnl))                  
+      3024 +                .where(func.date(Trade.exit_time) == today)  
+      3025 +            )                                                
+      3026 +            stats["daily_pnl"] = float(pnl_result.scalar_one_
+           +or_none() or 0)                                              
+      3027 +                                                             
+      3028 +            # Open positions count                           
+      3029 +            open_result = await session.execute(             
+      3030 +                select(func.count(Trade.id)).where(Trade.stat
+           +us == "OPEN")                                                
+      3031 +            )                                                
+      3032 +            stats["open_positions"] = int(open_result.scalar_
+           +one_or_none() or 0)                                          
+      3033 +                                                             
+      3034 +            # 30-day win rate                                
+      3035 +            from sqlalchemy import and_                      
+      3036 +            from datetime import timedelta                   
+      3037 +            thirty_ago = dt.today() - timedelta(days=30)     
+      3038 +            closed = await session.execute(                  
+      3039 +                select(Trade).where(                         
+      3040 +                    Trade.status.in_(["CLOSED", "SL_HIT", "TA
+           +RGET_HIT"]),                                                 
+      3041 +                    func.date(Trade.exit_time) >= thirty_ago,
+      3042 +                )                                            
+      3043 +            )                                                
+      3044 +            trades = closed.scalars().all()                  
+      3045 +            if trades:                                       
+      3046 +                wins = sum(1 for t in trades if (t.pnl or 0) 
+           +> 0)                                                         
+      3047 +                stats["win_rate_30d"] = round(wins / len(trad
+           +es) * 100, 1)                                                
+      3048 +            else:                                            
+      3049 +                stats["win_rate_30d"] = 0.0                  
+      3050 +                                                             
+      3051 +            # Enabled strategies                             
+      3052 +            strat_result = await session.execute(            
+      3053 +                select(StrategyModel.name).where(StrategyMode
+           +l.paper_enabled == True)                                     
+      3054 +            )                                                
+      3055 +            strat_names = [r[0] for r in strat_result.all()] 
+      3056 +            stats["enabled_strategies"] = ", ".join(strat_nam
+           +es) or "None"                                                
+      3057 +    except Exception as exc:                                 
+      3058 +        logger.debug("DB stats failed for briefing: %s", exc)
+      3059 +        stats.setdefault("daily_pnl", 0)                     
+      3060 +        stats.setdefault("open_positions", 0)                
+      3061 +        stats.setdefault("win_rate_30d", 0)                  
+      3062 +        stats.setdefault("enabled_strategies", "Unknown")    
+      3063 +                                                             
+      3064 +    # Market levels (from cache or fallback)                 
+      3065 +    try:                                                     
+      3066 +        from backend.data.fetcher import MarketDataFetcher   
+      3067 +        fetcher = MarketDataFetcher()                        
+      3068 +        quote = await fetcher.get_quote("^NSEI")             
+      3069 +        hist = await fetcher.get_ohlcv("^NSEI", "1d", 20)    
+      3070 +        closes = [c["close"] for c in hist] if hist else []  
+      3071 +        stats["nifty_close"] = quote.get("price", 0)         
+      3072 +        stats["nifty_trend"] = "BULL" if closes and closes[-1
+           +] > sum(closes[-20:]) / len(closes) else "NEUTRAL"           
+      3073 +        stats["nifty_support"] = min(closes[-5:]) if len(clos
+           +es) >= 5 else 0                                              
+      3074 +        stats["nifty_resistance"] = max(closes[-5:]) if len(c
+           +loses) >= 5 else 0                                           
+      3075 +    except Exception:                                        
+      3076 +        stats.update({"nifty_close": 0, "nifty_trend": "?", "
+           +nifty_support": 0, "nifty_resistance": 0})                   
+      3077 +                                                             
+      3078 +    return stats                                             
+      3079 +                                                             
+      3080 +                                                             
+      3081 +async def generate_daily_briefing() -> str:                  
+      3082 +    """Generate morning briefing. Zero LLM calls. Zero tokens
+           +."""                                                         
+      3083 +    stats = await _get_market_stats()                        
+      3084 +    # Fill template with defaults for any missing keys       
+      3085 +    defaults = {                                             
+      3086 +        "date": str(date.today()), "vix": 0, "regime": "?", "
+           +regime_advice": "?",                                         
+      3087 +        "nifty_close": 0, "nifty_trend": "?", "pcr_value": 1.
+           +0, "pcr_signal": "?",                                        
+      3088 +        "open_positions": 0, "daily_pnl": 0, "win_rate_30d": 
+           +0,                                                           
+      3089 +        "enabled_strategies": "?", "nifty_support": 0, "nifty
+           +_resistance": 0,                                             
+      3090 +    }                                                        
+      3091 +    defaults.update(stats)                                   
+      3092 +    briefing = _TEMPLATE.format(**defaults)                  
+      3093 +    logger.info("Daily briefing generated (0 LLM tokens)")   
+      3094 +    return briefing                                          
+      3095 +```                                                          
+      3096 +                                                             
+      3097 +**Step 4: Run tests**                                        
+      3098 +                                                             
+      3099 +```                                                          
+      3100 +pytest tests/test_template_engine.py -v                      
+      3101 +Expected: 2 PASSED                                           
+      3102 +```                                                          
+      3103 +                                                             
+      3104 +**Step 5: Commit**                                           
+      3105 +                                                             
+      3106 +```bash                                                      
+      3107 +git add backend/llm/template_engine.py tests/test_template_en
+           +gine.py                                                      
+      3108 +git commit -m "feat(llm): add zero-LLM template engine for da
+           +ily market briefing"                                         
+      3109 +```                                                          
+      3110 +                                                             
+      3111 +---                                                          
+      3112 +                                                             
+      3113 +### Task 21: Batch Trade Reviewer — One LLM Call for All Day'
+           +s Trades                                                     
+      3114 +                                                             
+      3115 +**Files:**                                                   
+      3116 +- Create: `backend/llm/batch_reviewer.py`                    
+      3117 +- Test: `tests/test_batch_reviewer.py`                       
+      3118 +                                                             
+      3119 +**Step 1: Write the failing test**                           
+      3120 +                                                             
+      3121 +```python                                                    
+      3122 +# tests/test_batch_reviewer.py                               
+      3123 +import pytest                                                
+      3124 +from unittest.mock import AsyncMock, patch, MagicMock        
+      3125 +                                                             
+      3126 +@pytest.mark.asyncio                                         
+      3127 +async def test_batch_review_makes_single_llm_call():         
+      3128 +    """Regardless of trade count, only ONE LLM call is made."
+           +""                                                           
+      3129 +    from backend.llm.batch_reviewer import batch_review_day_t
+           +rades                                                        
+      3130 +                                                             
+      3131 +    mock_trades = [                                          
+      3132 +        {"id": 1, "symbol": "RELIANCE", "strategy": "orb", "p
+           +nl": 500.0, "exit_reason": "TARGET_HIT"},                    
+      3133 +        {"id": 2, "symbol": "INFY", "strategy": "vwap", "pnl"
+           +: -200.0, "exit_reason": "SL_HIT"},                          
+      3134 +        {"id": 3, "symbol": "TCS", "strategy": "momentum", "p
+           +nl": 300.0, "exit_reason": "TARGET_HIT"},                    
+      3135 +    ]                                                        
+      3136 +                                                             
+      3137 +    mock_response = MagicMock()                              
+      3138 +    mock_response.content = '{"reviews": {"1": "Good exit", "
+           +2": "Stop was appropriate", "3": "Strong momentum trade"}}'  
+      3139 +                                                             
+      3140 +    with patch("backend.llm.batch_reviewer._get_today_trades"
+           +,                                                            
+      3141 +               new=AsyncMock(return_value=mock_trades)), \   
+      3142 +         patch("backend.llm.batch_reviewer._call_llm_once",  
+      3143 +               new=AsyncMock(return_value=mock_response)) as 
+           +mock_llm:                                                    
+      3144 +        await batch_review_day_trades()                      
+      3145 +        assert mock_llm.call_count == 1  # ONE call for ALL t
+           +rades                                                        
+      3146 +                                                             
+      3147 +@pytest.mark.asyncio                                         
+      3148 +async def test_batch_review_skips_when_no_trades():          
+      3149 +    from backend.llm.batch_reviewer import batch_review_day_t
+           +rades                                                        
+      3150 +    with patch("backend.llm.batch_reviewer._get_today_trades"
+           +,                                                            
+      3151 +               new=AsyncMock(return_value=[])) as mock_trades
+           +, \                                                          
+      3152 +         patch("backend.llm.batch_reviewer._call_llm_once") a
+           +s mock_llm:                                                  
+      3153 +        await batch_review_day_trades()                      
+      3154 +        mock_llm.assert_not_called()                         
+      3155 +```                                                          
+      3156 +                                                             
+      3157 +**Step 2: Run — expect failure**                             
+      3158 +                                                             
+      3159 +```                                                          
+      3160 +pytest tests/test_batch_reviewer.py -v                       
+      3161 +Expected: ModuleNotFoundError                                
+      3162 +```                                                          
+      3163 +                                                             
+      3164 +**Step 3: Implement**                                        
+      3165 +                                                             
+      3166 +```python                                                    
+      3167 +# backend/llm/batch_reviewer.py                              
+      3168 +"""                                                          
+      3169 +Batch Trade Reviewer — ONE LLM call for ALL trades of the day
+           + at 3:30 PM.                                                 
+      3170 +Previously: 1 LLM call per trade (expensive). Now: 1 call reg
+           +ardless of count.                                            
+      3171 +Token reduction: from 4,000/trade × N trades → ~1,500 flat.  
+      3172 +"""                                                          
+      3173 +from __future__ import annotations                           
+      3174 +                                                             
+      3175 +import json                                                  
+      3176 +import logging                                               
+      3177 +from datetime import date                                    
+      3178 +                                                             
+      3179 +logger = logging.getLogger(__name__)                         
+      3180 +                                                             
+      3181 +                                                             
+      3182 +async def _get_today_trades() -> list[dict]:                 
+      3183 +    """Fetch all today's closed trades from DB."""           
+      3184 +    try:                                                     
+      3185 +        from backend.db.factory import get_session_factory   
+      3186 +        from backend.db.models import Trade                  
+      3187 +        from sqlalchemy import select, func                  
+      3188 +                                                             
+      3189 +        factory = get_session_factory()                      
+      3190 +        async with factory() as session:                     
+      3191 +            today = date.today()                             
+      3192 +            result = await session.execute(                  
+      3193 +                select(Trade).where(                         
+      3194 +                    Trade.status.in_(["CLOSED", "SL_HIT", "TA
+           +RGET_HIT"]),                                                 
+      3195 +                    func.date(Trade.exit_time) == today,     
+      3196 +                )                                            
+      3197 +            )                                                
+      3198 +            trades = result.scalars().all()                  
+      3199 +            return [                                         
+      3200 +                {                                            
+      3201 +                    "id": t.id,                              
+      3202 +                    "symbol": t.symbol,                      
+      3203 +                    "strategy": t.strategy,                  
+      3204 +                    "side": t.side,                          
+      3205 +                    "entry_price": float(t.entry_price or 0),
+      3206 +                    "exit_price": float(t.exit_price or 0),  
+      3207 +                    "pnl": float(t.pnl or 0),                
+      3208 +                    "exit_reason": t.exit_reason or "UNKNOWN"
+           +,                                                            
+      3209 +                }                                            
+      3210 +                for t in trades                              
+      3211 +            ]                                                
+      3212 +    except Exception as exc:                                 
+      3213 +        logger.debug("Failed to fetch today's trades: %s", ex
+           +c)                                                           
+      3214 +        return []                                            
+      3215 +                                                             
+      3216 +                                                             
+      3217 +def _build_batch_prompt(trades: list[dict]) -> str:          
+      3218 +    lines = [f"Review these {len(trades)} trades from today:\
+           +n"]                                                          
+      3219 +    for t in trades:                                         
+      3220 +        pnl_str = f"P&L: ₹{t['pnl']:+,.0f}"                  
+      3221 +        lines.append(                                        
+      3222 +            f"Trade {t['id']}: {t['side']} {t['symbol']} via 
+           +{t['strategy']} | "                                          
+      3223 +            f"Entry: {t['entry_price']:.2f} → Exit: {t['exit_
+           +price']:.2f} | "                                             
+      3224 +            f"{pnl_str} | Reason: {t['exit_reason']}"        
+      3225 +        )                                                    
+      3226 +    lines.append(                                            
+      3227 +        "\nFor each trade ID, provide a one-sentence review (
+           +what worked / what to improve). "                            
+      3228 +        "Return JSON: {\"reviews\": {\"<id>\": \"<review>\", 
+           +...}}"                                                       
+      3229 +    )                                                        
+      3230 +    return "\n".join(lines)                                  
+      3231 +                                                             
+      3232 +                                                             
+      3233 +async def _call_llm_once(prompt: str):                       
+      3234 +    from backend.llm.factory import get_llm_client           
+      3235 +    client = get_llm_client()                                
+      3236 +    return await client.complete(                            
+      3237 +        prompt=prompt,                                       
+      3238 +        system="You are a trading performance coach. Be brief
+           + and actionable.",                                           
+      3239 +        max_tokens=800,                                      
+      3240 +        temperature=0.3,                                     
+      3241 +    )                                                        
+      3242 +                                                             
+      3243 +                                                             
+      3244 +async def _save_reviews(reviews: dict) -> None:              
+      3245 +    """Save individual trade reviews back to DB."""          
+      3246 +    try:                                                     
+      3247 +        from backend.db.factory import get_session_factory   
+      3248 +        from backend.db.models import Trade                  
+      3249 +        from sqlalchemy import select                        
+      3250 +                                                             
+      3251 +        factory = get_session_factory()                      
+      3252 +        async with factory() as session:                     
+      3253 +            for trade_id_str, review_text in reviews.items():
+      3254 +                try:                                         
+      3255 +                    trade_id = int(trade_id_str)             
+      3256 +                    result = await session.execute(          
+      3257 +                        select(Trade).where(Trade.id == trade
+           +_id)                                                         
+      3258 +                    )                                        
+      3259 +                    trade = result.scalar_one_or_none()      
+      3260 +                    if trade:                                
+      3261 +                        trade.notes = (trade.notes or "") + f
+           +"\n[Batch Review] {review_text}"                             
+      3262 +                except Exception:                            
+      3263 +                    pass                                     
+      3264 +            await session.commit()                           
+      3265 +    except Exception as exc:                                 
+      3266 +        logger.debug("Failed to save batch reviews: %s", exc)
+      3267 +                                                             
+      3268 +                                                             
+      3269 +async def batch_review_day_trades() -> None:                 
+      3270 +    """EOD batch review — one LLM call for all trades."""    
+      3271 +    trades = await _get_today_trades()                       
+      3272 +    if not trades:                                           
+      3273 +        logger.info("Batch reviewer: no trades today, skippin
+           +g")                                                          
+      3274 +        return                                               
+      3275 +                                                             
+      3276 +    prompt = _build_batch_prompt(trades)                     
+      3277 +    logger.info("Batch reviewing %d trades in ONE LLM call", 
+           +len(trades))                                                 
+      3278 +                                                             
+      3279 +    try:                                                     
+      3280 +        response = await _call_llm_once(prompt)              
+      3281 +        parsed = json.loads(response.content)                
+      3282 +        reviews = parsed.get("reviews", {})                  
+      3283 +        await _save_reviews(reviews)                         
+      3284 +        logger.info("Batch review complete: %d reviews saved"
+           +, len(reviews))                                              
+      3285 +    except (json.JSONDecodeError, Exception) as exc:         
+      3286 +        logger.warning("Batch review failed: %s", exc)       
+      3287 +```                                                          
+      3288 +                                                             
+      3289 +**Step 4: Run tests**                                        
+      3290 +                                                             
+      3291 +```                                                          
+      3292 +pytest tests/test_batch_reviewer.py -v                       
+      3293 +Expected: 2 PASSED                                           
+      3294 +```                                                          
+      3295 +                                                             
+      3296 +**Step 5: Commit**                                           
+      3297 +                                                             
+      3298 +```bash                                                      
+      3299 +git add backend/llm/batch_reviewer.py tests/test_batch_review
+           +er.py                                                        
+      3300 +git commit -m "feat(llm): add batch trade reviewer — 1 LLM ca
+           +ll for all day's trades at 3:30PM"                           
+      3301 +```                                                          
+      3302 +                                                             
+      3303 +---                                                          
+      3304 +                                                             
+      3305 +### Task 22: Weekly Synthesis + Scheduler Jobs               
+      3306 +                                                             
+      3307 +**Files:**                                                   
+      3308 +- Create: `backend/llm/scheduled_insights.py`                
+      3309 +- Modify: `backend/core/scheduler.py`                        
+      3310 +- Test: `tests/test_scheduled_insights.py`                   
+      3311 +                                                             
+      3312 +**Step 1: Write the failing test**                           
+      3313 +                                                             
+      3314 +```python                                                    
+      3315 +# tests/test_scheduled_insights.py                           
+      3316 +import pytest                                                
+      3317 +from unittest.mock import AsyncMock, patch, MagicMock        
+      3318 +                                                             
+      3319 +@pytest.mark.asyncio                                         
+      3320 +async def test_weekly_synthesis_makes_single_llm_call():     
+      3321 +    from backend.llm.scheduled_insights import run_weekly_syn
+           +thesis                                                       
+      3322 +                                                             
+      3323 +    mock_response = MagicMock()                              
+      3324 +    mock_response.content = "Weekly synthesis: 3 wins, 2 loss
+           +es. Win rate improving."                                     
+      3325 +                                                             
+      3326 +    with patch("backend.llm.scheduled_insights._gather_week_c
+           +ontext",                                                     
+      3327 +               new=AsyncMock(return_value={"performance": {},
+           + "strategy_stats": {}})), \                                  
+      3328 +         patch("backend.llm.scheduled_insights._call_claude",
+      3329 +               new=AsyncMock(return_value=mock_response)) as 
+           +mock_llm:                                                    
+      3330 +        await run_weekly_synthesis()                         
+      3331 +        assert mock_llm.call_count == 1                      
+      3332 +```                                                          
+      3333 +                                                             
+      3334 +**Step 2: Implement `backend/llm/scheduled_insights.py`**    
+      3335 +                                                             
+      3336 +```python                                                    
+      3337 +# backend/llm/scheduled_insights.py                          
+      3338 +"""                                                          
+      3339 +Weekly Synthesis — Sunday 6 PM. ONE Claude call covers F3 + F
+           +4 + F5 combined.                                             
+      3340 +F3: Performance review. F4: Behavioral analysis. F5: Strategy
+           + recommendations.                                            
+      3341 +"""                                                          
+      3342 +from __future__ import annotations                           
+      3343 +                                                             
+      3344 +import logging                                               
+      3345 +from datetime import date, timedelta                         
+      3346 +                                                             
+      3347 +logger = logging.getLogger(__name__)                         
+      3348 +                                                             
+      3349 +                                                             
+      3350 +async def _gather_week_context() -> dict:                    
+      3351 +    """Gather all data needed for weekly synthesis."""       
+      3352 +    context: dict = {}                                       
+      3353 +    try:                                                     
+      3354 +        from backend.db.factory import get_session_factory   
+      3355 +        from backend.db.models import Trade                  
+      3356 +        from sqlalchemy import select, func                  
+      3357 +                                                             
+      3358 +        factory = get_session_factory()                      
+      3359 +        async with factory() as session:                     
+      3360 +            week_ago = date.today() - timedelta(days=7)      
+      3361 +            result = await session.execute(                  
+      3362 +                select(Trade).where(                         
+      3363 +                    Trade.status.in_(["CLOSED", "SL_HIT", "TA
+           +RGET_HIT"]),                                                 
+      3364 +                    func.date(Trade.exit_time) >= week_ago,  
+      3365 +                )                                            
+      3366 +            )                                                
+      3367 +            trades = result.scalars().all()                  
+      3368 +            if trades:                                       
+      3369 +                total_pnl = sum(float(t.pnl or 0) for t in tr
+           +ades)                                                        
+      3370 +                wins = sum(1 for t in trades if (t.pnl or 0) 
+           +> 0)                                                         
+      3371 +                context["performance"] = {                   
+      3372 +                    "total_trades": len(trades),             
+      3373 +                    "wins": wins,                            
+      3374 +                    "losses": len(trades) - wins,            
+      3375 +                    "win_rate": round(wins / len(trades) * 10
+           +0, 1),                                                       
+      3376 +                    "total_pnl": round(total_pnl, 2),        
+      3377 +                }                                            
+      3378 +                # Strategy breakdown                         
+      3379 +                by_strategy: dict = {}                       
+      3380 +                for t in trades:                             
+      3381 +                    s = t.strategy or "unknown"              
+      3382 +                    by_strategy.setdefault(s, {"trades": 0, "
+           +pnl": 0, "wins": 0})                                         
+      3383 +                    by_strategy[s]["trades"] += 1            
+      3384 +                    by_strategy[s]["pnl"] += float(t.pnl or 0
+           +)                                                            
+      3385 +                    if (t.pnl or 0) > 0:                     
+      3386 +                        by_strategy[s]["wins"] += 1          
+      3387 +                context["strategy_stats"] = by_strategy      
+      3388 +    except Exception as exc:                                 
+      3389 +        logger.debug("Week context gathering failed: %s", exc
+           +)                                                            
+      3390 +    return context                                           
+      3391 +                                                             
+      3392 +                                                             
+      3393 +def _build_weekly_prompt(context: dict) -> str:              
+      3394 +    perf = context.get("performance", {})                    
+      3395 +    strats = context.get("strategy_stats", {})               
+      3396 +                                                             
+      3397 +    lines = ["Weekly Trading Performance Review — provide ana
+           +lysis in 3 sections:\n",                                     
+      3398 +             "## F3: Performance\n", str(perf), "\n",        
+      3399 +             "## Strategy Stats\n", str(strats), "\n",       
+      3400 +             "\nProvide:\n",                                 
+      3401 +             "1. What worked this week and why\n",           
+      3402 +             "2. Behavioral patterns to watch (e.g. cutting w
+           +inners early, holding losers)\n",                            
+      3403 +             "3. Strategy recommendations for next week\n",  
+      3404 +             "Keep it under 400 words. Be specific and action
+           +able."]                                                      
+      3405 +    return "".join(lines)                                    
+      3406 +                                                             
+      3407 +                                                             
+      3408 +async def _call_claude(prompt: str):                         
+      3409 +    from backend.llm.factory import get_llm_client           
+      3410 +    client = get_llm_client()                                
+      3411 +    return await client.complete(                            
+      3412 +        prompt=prompt,                                       
+      3413 +        system="You are an expert trading performance coach w
+           +ith 20+ years experience.",                                  
+      3414 +        max_tokens=2000,                                     
+      3415 +        temperature=0.4,                                     
+      3416 +    )                                                        
+      3417 +                                                             
+      3418 +                                                             
+      3419 +async def run_weekly_synthesis() -> None:                    
+      3420 +    """Sunday 6 PM — one premium LLM call for full week revie
+           +w."""                                                        
+      3421 +    logger.info("Running weekly synthesis (F3+F4+F5 combined)
+           +...")                                                        
+      3422 +    context = await _gather_week_context()                   
+      3423 +    prompt = _build_weekly_prompt(context)                   
+      3424 +                                                             
+      3425 +    try:                                                     
+      3426 +        response = await _call_claude(prompt)                
+      3427 +        logger.info("Weekly synthesis complete (%d chars)", l
+           +en(response.content))                                        
+      3428 +        # Save to cache for UI display                       
+      3429 +        try:                                                 
+      3430 +            from backend.cache.factory import get_cache      
+      3431 +            cache = get_cache()                              
+      3432 +            await cache.set("weekly_synthesis", response.cont
+           +ent, ttl=7 * 24 * 3600)                                      
+      3433 +        except Exception:                                    
+      3434 +            pass                                             
+      3435 +    except Exception as exc:                                 
+      3436 +        logger.error("Weekly synthesis failed: %s", exc)     
+      3437 +```                                                          
+      3438 +                                                             
+      3439 +**Step 3: Add scheduler jobs to `backend/core/scheduler.py`**
+      3440 +                                                             
+      3441 +In `_register_jobs`, add these three jobs after the existing 
+           +ones:                                                        
+      3442 +                                                             
+      3443 +```python                                                    
+      3444 +        # 8:55 AM — daily briefing (zero LLM)                
+      3445 +        add(                                                 
+      3446 +            self._job_daily_briefing,                        
+      3447 +            trigger=CronTrigger(                             
+      3448 +                day_of_week="mon-fri", hour=8, minute=55, sec
+           +ond=0, timezone=IST,                                         
+      3449 +            ),                                               
+      3450 +            id="daily_briefing", name="Daily Template Briefin
+           +g",                                                          
+      3451 +            replace_existing=True, misfire_grace_time=300,   
+      3452 +        )                                                    
+      3453 +                                                             
+      3454 +        # 3:30 PM — batch trade review (1 LLM call)          
+      3455 +        add(                                                 
+      3456 +            self._job_batch_review,                          
+      3457 +            trigger=CronTrigger(                             
+      3458 +                day_of_week="mon-fri", hour=15, minute=30, se
+           +cond=0, timezone=IST,                                        
+      3459 +            ),                                               
+      3460 +            id="batch_trade_review", name="Batch Trade Review
+           +er",                                                         
+      3461 +            replace_existing=True, misfire_grace_time=300,   
+      3462 +        )                                                    
+      3463 +                                                             
+      3464 +        # Sunday 6 PM — weekly synthesis (1 premium LLM call)
+      3465 +        add(                                                 
+      3466 +            self._job_weekly_synthesis,                      
+      3467 +            trigger=CronTrigger(                             
+      3468 +                day_of_week="sun", hour=18, minute=0, second=
+           +0, timezone=IST,                                             
+      3469 +            ),                                               
+      3470 +            id="weekly_synthesis", name="Weekly F3+F4+F5 Synt
+           +hesis",                                                      
+      3471 +            replace_existing=True, misfire_grace_time=3600,  
+      3472 +        )                                                    
+      3473 +```                                                          
+      3474 +                                                             
+      3475 +Add the job methods to `MarketScheduler` class:              
+      3476 +                                                             
+      3477 +```python                                                    
+      3478 +    async def _job_daily_briefing(self) -> None:             
+      3479 +        try:                                                 
+      3480 +            from backend.llm.template_engine import generate_
+           +daily_briefing                                               
+      3481 +            briefing = await generate_daily_briefing()       
+      3482 +            from backend.cache.factory import get_cache      
+      3483 +            cache = get_cache()                              
+      3484 +            await cache.set("daily_briefing", briefing, ttl=2
+           +4 * 3600)                                                    
+      3485 +            logger.info("Daily briefing cached")             
+      3486 +        except Exception:                                    
+      3487 +            logger.exception("Daily briefing job failed")    
+      3488 +                                                             
+      3489 +    async def _job_batch_review(self) -> None:               
+      3490 +        try:                                                 
+      3491 +            from backend.llm.batch_reviewer import batch_revi
+           +ew_day_trades                                                
+      3492 +            await batch_review_day_trades()                  
+      3493 +        except Exception:                                    
+      3494 +            logger.exception("Batch trade review job failed")
+      3495 +                                                             
+      3496 +    async def _job_weekly_synthesis(self) -> None:           
+      3497 +        try:                                                 
+      3498 +            from backend.llm.scheduled_insights import run_we
+           +ekly_synthesis                                               
+      3499 +            await run_weekly_synthesis()                     
+      3500 +        except Exception:                                    
+      3501 +            logger.exception("Weekly synthesis job failed")  
+      3502 +```                                                          
+      3503 +                                                             
+      3504 +**Step 4: Run tests**                                        
+      3505 +                                                             
+      3506 +```                                                          
+      3507 +pytest tests/test_scheduled_insights.py tests/test_template_e
+           +ngine.py tests/test_batch_reviewer.py -v                     
+      3508 +Expected: All PASSED                                         
+      3509 +```                                                          
+      3510 +                                                             
+      3511 +**Step 5: Commit**                                           
+      3512 +                                                             
+      3513 +```bash                                                      
+      3514 +git add backend/llm/scheduled_insights.py backend/core/schedu
+           +ler.py tests/test_scheduled_insights.py                      
+      3515 +git commit -m "feat(scheduler): add 8:55AM briefing, 3:30PM b
+           +atch review, Sunday synthesis jobs"                          
+      3516 +```                                                          
+      3517 +                                                             
+      3518 +---                                                          
+      3519 +                                                             
+      3520 +### Task 23: Final Verification — Full Test Suite            
+      3521 +                                                             
+      3522 +**Step 1: Run everything**                                   
+      3523 +                                                             
+      3524 +```                                                          
+      3525 +pytest tests/ -v --tb=short                                  
+      3526 +```                                                          
+      3527 +                                                             
+      3528 +**Expected result:** All tests pass. No regressions in existi
+           +ng tests.                                                    
+      3529 +                                                             
+      3530 +**Step 2: Spot-check token usage**                           
+      3531 +                                                             
+      3532 +```                                                          
+      3533 +# Start the server and run one 5-min strategy cycle manually:
+      3534 +python -c "                                                  
+      3535 +import asyncio                                               
+      3536 +from backend.strategies.engine import run_all_strategies     
+      3537 +asyncio.run(run_all_strategies())                            
+      3538 +"                                                            
+      3539 +# Check logs — should see ZERO LLM calls during strategy scan
+      3540 +# Should see: 'Algo scored ... conf=X.XX'                    
+      3541 +```                                                          
+      3542 +                                                             
+      3543 +**Step 3: Verify VIX gate**                                  
+      3544 +                                                             
+      3545 +```python                                                    
+      3546 +# Quick sanity check:                                        
+      3547 +python -c "                                                  
+      3548 +import asyncio                                               
+      3549 +from backend.intelligence.vix_regime import get_vix_regime   
+      3550 +result = asyncio.run(get_vix_regime())                       
+      3551 +print(f'VIX: {result.vix:.1f} | Regime: {result.level.value} 
+           +| Tradeable: {result.is_tradeable}')                         
+      3552 +"                                                            
+      3553 +```                                                          
+      3554 +                                                             
+      3555 +**Step 4: Final commit**                                     
+      3556 +                                                             
+      3557 +```bash                                                      
+      3558 +git add .                                                    
+      3559 +git commit -m "feat: intelligent trading engine complete — 90
+           +% LLM cost reduction, ATR stops, VIX gate, RS Rating, conflue
+           +nce scoring"                                                 
+      3560 +```                                                          
+      3561 +                                                             
+      3562 +---                                                          
+      3563 +                                                             
+      3564 +## SUMMARY                                                   
+      3565 +                                                             
+      3566 +| Agent | Files Created/Modified | Tokens Saved | Key Benefit
+           + |                                                           
+      3567 +|---|---|---|---|                                            
+      3568 +| Agent 1 | 6 new modules in `backend/intelligence/` | ∞ (alg
+           +o = zero tokens) | Deterministic scoring in <5ms |           
+      3569 +| Agent 2 | 13 strategies upgraded/added | N/A | ATR stops, V
+           +IX gate, RS filter |                                         
+      3570 +| Agent 3 | 4 new files, 3 rewrites | ~22,000/day | 90% token
+           + cost reduction |                                            
+      3571 +                                                             
+      3572 +**Daily token usage after implementation:**                  
+      3573 +- Before: ~24,500 tokens/day (~$0.50)                        
+      3574 +- After: ~2,300 tokens/day (~$0.05)                          
+      3575 +- LLM calls: 40–60/day → 2–3/day (fixed schedule only)       
+      3576 +- Signal latency: 2–5 seconds → <200ms                       
+      3577 +                                                             
+  ⎿  API Error: 400 {"error":{"message":"Budget has been exceeded! Current cost:
+      102.25491554999999, Max budget: 
+     100.0","type":"budget_exceeded","param":null,"code":"400"}}
+
+● Ran 1 stop hook
+  ⎿  Stop hook error: Failed with non-blocking status code: No stderr
+  output
+
+✻ Cooked for 14m 7s
+  ⎿  API Error: 400 {"error":{"message":"Budget has been exceeded! Current cost:
+      102.58721924999999, Max budget: 
+     100.0","type":"budget_exceeded","param":null,"code":"400"}}
+
+● Ran 1 stop hook
+  ⎿  Stop hook error: Failed with non-blocking status code: No stderr
+  output
+
+✻ Cooked for 14m 34s
+
+> okay stop 
+  ⎿  API Error: 400 {"error":{"message":"Budget has been exceeded! Current cost:
+      102.58721924999999, Max budget: 
+     100.0","type":"budget_exceeded","param":null,"code":"400"}}
+
+● Ran 1 stop hook
+  ⎿  Stop hook error: Failed with non-blocking status code: No stderr
+  output

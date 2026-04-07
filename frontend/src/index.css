@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Semantic palette mapping */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+}
+
+:root {
+  /* Default Theme Variables (Dark Mode + Blue Color) */
+  --background: #0F172A;
+  --surface: #1E293B;
+  --surface-2: #263548;
+  --border: #334155;
+  --primary: #3B82F6;
+  --primary-hover: #2563EB;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+
+  color-scheme: dark;
+}
+
+/* Light Mode Overrides */
+[data-theme-mode="light"] {
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --border: #E2E8F0;
+  --primary: #3B82F6;
+  --primary-hover: #2563EB;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  color-scheme: light;
+}
+
+/* Color Palette Overrides - Independent of Mode where possible */
+/* These will override the primary color specifically */
+
+/* Emerald */
+[data-theme-color="emerald"] {
+  --primary: #10B981;
+}
+
+[data-theme-mode="light"][data-theme-color="emerald"] {
+  --primary: #059669;
+  /* Darker emerald for light mode readability */
+}
+
+/* Rose */
+[data-theme-color="rose"] {
+  --primary: #F43F5E;
+}
+
+[data-theme-mode="light"][data-theme-color="rose"] {
+  --primary: #E11D48;
+}
+
+/* Amber */
+[data-theme-color="amber"] {
+  --primary: #F59E0B;
+}
+
+[data-theme-mode="light"][data-theme-color="amber"] {
+  --primary: #D97706;
+}
+
+/* Blue (explicit check if needed, though default is blue) */
+[data-theme-color="blue"] {
+  --primary: #3B82F6;
+}
+
+[data-theme-mode="light"][data-theme-color="blue"] {
+  --primary: #2563EB;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Core UI Utilities */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+[data-theme-mode="dark"] .card:hover {
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Animation tokens */
+@keyframes flash-green {
+  0% {
+    background-color: transparent;
+  }
+
+  30% {
+    background-color: rgba(16, 185, 129, 0.15);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-red {
+  0% {
+    background-color: transparent;
+  }
+
+  30% {
+    background-color: rgba(239, 68, 68, 0.15);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-flash-green {
+  animation: flash-green 0.8s ease-out;
+}
+
+.animate-flash-red {
+  animation: flash-red 0.8s ease-out;
+}
+
+/* Skeleton loading shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--border) 50%,
+    var(--surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.75rem;
+}
+
+/* Global Font helpers */
+.font-mono,
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

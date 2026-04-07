@@ -1,0 +1,109 @@
+# =============================================================================
+# Algo Trading Platform — Python Dependencies
+#
+# Install all:      pip install -r requirements.txt
+# Install minimal:  pip install -r requirements.txt --no-deps (then add selectively)
+# =============================================================================
+
+
+# ---------------------------------------------------------------------------
+# Web Framework
+# ---------------------------------------------------------------------------
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12       # Form data / file uploads
+
+
+# ---------------------------------------------------------------------------
+# Data Validation
+# ---------------------------------------------------------------------------
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+
+
+# ---------------------------------------------------------------------------
+# Database — Core ORM + Migrations
+# ---------------------------------------------------------------------------
+sqlalchemy[asyncio]>=2.0.36
+alembic>=1.14.0
+
+
+# ---------------------------------------------------------------------------
+# Database — Async Drivers
+# Install only what your DB_TYPE needs; all three are included for flexibility.
+# ---------------------------------------------------------------------------
+asyncpg>=0.30.0               # PostgreSQL async (DB_TYPE=postgresql)
+aiosqlite>=0.20.0             # SQLite async    (DB_TYPE=sqlite, testing)
+aiomysql>=0.2.0               # MySQL async     (DB_TYPE=mysql)
+
+# Synchronous PostgreSQL driver — required by some tooling (e.g., pgcli, some Alembic configs)
+psycopg2-binary>=2.9.10
+
+
+# ---------------------------------------------------------------------------
+# Cache
+# ---------------------------------------------------------------------------
+cachetools>=5.5.0              # In-memory TTL cache (CACHE_BACKEND=memory, always needed)
+diskcache>=5.6.3               # File-based cache    (CACHE_BACKEND=diskcache)
+redis>=5.0.0                   # Redis async         (CACHE_BACKEND=redis)
+
+
+# ---------------------------------------------------------------------------
+# Security & Encryption
+# ---------------------------------------------------------------------------
+cryptography>=44.0.0           # Fernet symmetric encryption
+python-jose[cryptography]>=3.3.0  # JWT tokens
+passlib[bcrypt]>=1.7.4         # Password hashing
+
+
+# ---------------------------------------------------------------------------
+# LLM Gateway (multi-provider: Claude, GPT, DeepSeek, Gemini, Mistral)
+# ---------------------------------------------------------------------------
+litellm>=1.55.0
+
+# ---------------------------------------------------------------------------
+# HTTP Client (for broker + LLM API calls)
+# ---------------------------------------------------------------------------
+httpx>=0.28.0
+aiohttp>=3.11.0
+
+
+# ---------------------------------------------------------------------------
+# Utilities
+# ---------------------------------------------------------------------------
+python-dotenv>=1.0.1           # .env file loading
+orjson>=3.10.0                 # Fast JSON serialisation
+python-dateutil>=2.9.0
+pytz>=2024.1
+
+
+# ---------------------------------------------------------------------------
+# Market Data
+# ---------------------------------------------------------------------------
+yfinance>=0.2.40               # NSE/BSE market data (FREE, no API key)
+pandas>=2.2.0                  # DataFrame operations (yfinance dependency)
+numpy>=1.26.0                  # Numerical computations for indicators
+
+
+# ---------------------------------------------------------------------------
+# Intelligence Pipeline (POC 01 — RSS, Reddit, Sentiment)
+# ---------------------------------------------------------------------------
+feedparser>=6.0.11            # RSS feed parsing (news sources)
+praw>=7.8.1                   # Reddit API client (PRAW)
+vaderSentiment>=3.3.2         # Rule-based sentiment analysis (zero LLM tokens)
+
+
+# ---------------------------------------------------------------------------
+# Scheduling (market open/close, EOD jobs)
+# ---------------------------------------------------------------------------
+apscheduler>=3.10.4
+
+
+# ---------------------------------------------------------------------------
+# Testing
+# ---------------------------------------------------------------------------
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+pytest-cov>=6.0.0
+httpx>=0.28.0                  # TestClient for FastAPI
+factory-boy>=3.3.0             # Test fixtures

@@ -1,0 +1,532 @@
+################################################################################
+#                        ALGO TRADING PLATFORM                                 #
+#                     AGENT PROMPTS — 4 Claude Consoles                        #
+################################################################################
+#                                                                              #
+#  EXECUTION ORDER:                                                            #
+#                                                                              #
+#  PHASE 1 ── Console 1 ── Agent 4 (Architect)        ── RUN FIRST, ALONE     #
+#  PHASE 2 ── Console 2 ── Agent 2 (Core Engine)      ── RUN IN PARALLEL      #
+#             Console 3 ── Agent 3 (Data & Scheduler)  ── RUN IN PARALLEL      #
+#  PHASE 3 ── Console 4 ── Agent 1 (LLM Specialist)   ── RUN LAST             #
+#                                                                              #
+################################################################################
+
+
+================================================================================
+CONSOLE 1 — PHASE 1 — RUN FIRST, ALONE
+AGENT 4 — ARCHITECT & DEVOPS
+================================================================================
+
+You are Agent 4 — the Architect & DevOps Engineer for an algo trading platform.
+
+All other agents depend on your output. You must complete before anyone else starts.
+
+STACK: PostgreSQL 16, Redis 7, SQLAlchemy 2.0, Alembic, Docker, Fernet
+YOU OWN: backend/db/, backend/cache/, backend/security/, docker/, alembic/, docker-compose.yml
+
+MISSION:
+Build the entire infrastructure foundation:
+- PostgreSQL schema + SQLAlchemy models
+- DB pluggability (PostgreSQL -> SQLite -> MySQL via config)
+- Cache factory (memory/diskcache/redis — pluggable, default=memory, FREE)
+- API key encryption (Fernet)
+- Docker + Docker Compose
+- Alembic migrations
+- Environment config management
+- Backup strategy
+
+POSTGRESQL SCHEMA (10 tables):
+
+1. settings — Powers ALL pluggability from UI
+   - id, key (unique), value, type (string/number/secret), description, updated_at
+   - Seed defaults: active_mode=paper, paper_provider=internal, live_provider=dhan, active_llm=litellm, paper_capital=10000, live_capital=10000, max_daily_loss_pct=0.5, max_positions=3, risk_per_trade_pct=1.0, min_signal_confidence=0.60, target_daily_pct=0.15, db_type=postgresql, goal_target=10000000
+
+2. broker_credentials — Encrypted credentials per broker per mode
+   - id, broker, mode, credentials_encrypted, is_active, last_tested, test_status, timestamps
+   - UNIQUE(broker, mode)
+
+3. strategies — Strategy configs with paper/live toggle
+   - id, name (unique), display_name, description, paper_enabled, live_enabled, params (JSONB), trade stats, timestamps
+   - Seed: ORB, VWAP, Momentum with default params
+
+4. trades — Paper + live in one table, mode column separates
+   - id, trade_id (unique), mode, symbol, strategy, side, quantity, entry_price, exit_price, stop_loss, target, entry_time, exit_time, status, pnl, pnl_pct, brokerage, net_pnl, signal_confidence, exit_reason, broker_order_id, llm_review (JSONB), timestamps
+   - Indexes on: mode, symbol, entry_time DESC, status, strategy
+
+5. daily_pnl — Separate paper + live columns
+   - id, date (unique), paper_pnl/pnl_pct/trades/wins/capital_eod, live_pnl/pnl_pct/trades/wins/capital_eod, market_mood, llm_summary
+
+6. capital_history — For goal tracking chart
+   - id, date, mode, capital, daily_pnl, cumulative_pnl, peak_capital, drawdown_pct
+   - UNIQUE(date, mode)
+
+7. goals — Goal configuration
+   - id, name, target_amount (10Cr), initial_capital, start_date, estimated_completion, current_live/paper_capital, progress_pct, daily_growth_rate, monthly_topup
+
+8. goal_milestones — Progress markers
+   - id, label, target_amount, achieved, achieved_date, achieved_capital, mode
+   - Seed: 50K, 1L, 5L, 10L, 25L, 50L, 1Cr, 5Cr, 10Cr
+
+9. llm_providers — Provider configs
+   - id, name (unique), display_name, default_model, api_key_encrypted, base_url, is_active, fallback_order, usage stats
+   - Seed: litellm, claude, gpt, deepseek, gemini, mistral
+
+10. llm_logs — Every LLM call logged
+    - id, provider, model, call_type, prompt_tokens, completion_tokens, total_tokens, cost_usd, response_time_ms, success, error_message, timestamp
+    - Indexes on: created_at DESC, provider
+
+SQLALCHEMY MODELS (backend/db/models.py):
+Implement ORM classes for all 10 tables above:
+Setting, BrokerCredential, Strategy, Trade, DailyPnL, CapitalHistory, Goal, GoalMilestone, LLMProvider, LLMLog
+- Use SQLAlchemy 2.0 declarative_base
+- Proper column types, defaults, unique constraints, indexes
+
+DB FACTORY (backend/db/factory.py):
+Pluggable database — reads DB_TYPE from env:
+- postgresql: postgresql+asyncpg://user:pass@host:port/db
+- sqlite: sqlite+aiosqlite:///./algo_trading.db
+- mysql: mysql+aiomysql://user:pass@host:port/db
+- create_async_engine with AsyncSession
+- get_db() async generator for dependency injection
+
+CRUD OPERATIONS (backend/db/crud/):
+- backend/db/crud/settings.py — get_setting(key), set_setting(key, value)
+- backend/db/crud/trades.py — create_trade(), get_trades(), update_trade()
+- backend/db/crud/strategies.py — get_strategies(), toggle_strategy(), update_params()
+- backend/db/crud/goals.py — get_goal(), update_goal(), check_milestones()
+
+CACHE FACTORY (backend/cache/factory.py):
+Pluggable cache backend via CACHE_BACKEND env var:
+- "memory" (default): cachetools TTLCache — zero infra, works out of box
+- "diskcache": DiskCache — file-based persistent cache
+- "redis": Redis via aioredis — optional, for scaling
+- Unified interface: cache().get(key), cache().set(key, value, ttl)
+
+ENCRYPTION SERVICE (backend/security/encryption.py):
+Fernet symmetric encryption for API keys and credentials:
+- Master key via ENCRYPTION_KEY env var only, NEVER in DB
+- encrypt(plaintext) -> ciphertext
+- decrypt(ciphertext) -> plaintext
+- generate_key() -> new Fernet key (run once, store in .env)
+- Singleton pattern via get_encryption_service()
+
+DOCKER COMPOSE (docker-compose.yml):
+Services:
+- postgres: PostgreSQL 16 Alpine, port 5432, health check, init.sql volume
+- redis: Redis 7 Alpine, port 6379, 256mb maxmemory, allkeys-lru
+- backend: FastAPI app, port 8000, depends on postgres (healthy) + redis
+Volumes: postgres_data, redis_data
+
+ENV CONFIG (.env.example):
+- DB_TYPE, DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME
+- REDIS_URL
+- ENCRYPTION_KEY (Fernet key)
+- JWT_SECRET
+- APP_ENV, LOG_LEVEL
+
+ALEMBIC SETUP:
+- alembic init, revision --autogenerate, upgrade head, downgrade -1
+
+TESTING CHECKLIST:
+- PostgreSQL container starts and is healthy
+- Redis container starts
+- All 10 tables created with correct schema
+- Default settings seeded correctly
+- SQLAlchemy connects to PostgreSQL
+- SQLAlchemy connects to SQLite (for testing)
+- Fernet encrypt -> store -> retrieve -> decrypt works
+- API keys never appear in logs
+- Alembic migration runs without errors
+- Docker compose up brings entire stack up
+- Cache factory returns correct backend based on env var
+- Memory cache works with zero config
+
+
+================================================================================
+CONSOLE 2 — PHASE 2 — RUN IN PARALLEL WITH CONSOLE 3 (after Agent 4 completes)
+AGENT 2 — BACKEND ENGINEER (Core Engine)
+================================================================================
+
+You are Agent 2 — the Backend & Strategy Engineer for an algo trading platform.
+
+Agent 4 (Architect) has already completed. The DB models, CRUD operations, cache factory, and encryption service are ready for you to import and use. You run in parallel with Agent 3 (Data & Scheduler).
+
+STACK: Python 3.12, FastAPI, SQLAlchemy 2.0, APScheduler
+YOU OWN: backend/brokers/, backend/strategies/, backend/core/, backend/api/
+
+MISSION:
+Build the trading engine core:
+- All broker adapters (Paper, Dhan, Shoonya, Zerodha)
+- Strategy engine (pluggable algos)
+- Risk manager (circuit breakers, position sizing)
+- Order lifecycle management
+- REST API endpoints
+- WebSocket server for real-time UI updates
+
+BROKER ADAPTER LAYER:
+
+1. backend/brokers/base.py — Abstract broker interface:
+   - Enums: OrderSide(BUY/SELL), OrderType(MARKET/LIMIT/SL/SL-M), OrderStatus
+   - Models: Order, Position, BrokerCapabilities
+   - BaseBroker(ABC): place_order(), cancel_order(), get_order_status(), get_positions(), get_pnl(), get_quote(), get_capabilities()
+
+2. backend/brokers/paper.py — Full paper trading simulation:
+   - PaperBroker with initial_capital
+   - Simulates order fills with 0.02% slippage
+   - Flat Rs.20 brokerage per trade
+   - Capital tracking, position management, trade log
+   - No external API needed
+
+3. backend/brokers/factory.py — Broker factory:
+   - get_broker(mode) returns configured broker for "paper" or "live"
+   - Paper providers: internal, dhan_paper, kite_free
+   - Live providers: shoonya, dhan, zerodha
+   - reset_broker(mode) when settings change
+
+4. backend/brokers/dhan.py — Dhan broker adapter (first live broker, free API)
+5. backend/brokers/shoonya.py — Shoonya/Finvasia adapter (free API)
+6. backend/brokers/zerodha.py — Zerodha Kite Connect adapter (Rs.2000/month)
+
+STRATEGY ENGINE:
+
+1. backend/strategies/base.py:
+   - Signal(BaseModel): symbol, action, price, stop_loss, target, quantity, confidence, strategy, reason, timestamp
+   - BaseStrategy(ABC): scan(symbols) -> list[Signal], should_exit(position, current_price) -> bool
+
+2. backend/strategies/orb.py — Opening Range Breakout:
+   - First 15-min candle (9:15-9:30) defines the range
+   - BUY when price breaks above range_high with volume > 1.5x average
+   - SELL when price breaks below range_low with volume confirmation
+   - Target = range_high + (range_size * 2.0)
+   - Stop loss = opposite end of range
+   - Params: timeframe=15m, target_multiplier=2.0, min_range_pct=0.3, max_range_pct=2.0, volume_multiplier=1.5
+   - Only valid after 9:30 AM
+
+3. backend/strategies/vwap.py — VWAP Mean Reversion
+4. backend/strategies/momentum.py — Gap & Go Momentum
+
+RISK MANAGER (backend/core/risk_manager.py):
+Every trade MUST pass through RiskManager before execution.
+- Rule 1: Daily loss circuit breaker (default 0.5%)
+- Rule 2: Max concurrent positions (default 3)
+- Rule 3: Max capital per trade (default 20%)
+- Rule 4: Position sizing based on risk % (default 1.0% risk per trade)
+  - quantity = risk_amount / risk_per_share
+  - risk_per_share = abs(entry_price - stop_loss)
+- Rule 5: Minimum signal confidence (default 0.60)
+- Returns: (approved: bool, reason: str, quantity: int)
+
+WEBSOCKET SERVER (backend/api/websocket.py):
+- ConnectionManager with active_connections set
+- broadcast(event, data) to all connected clients
+- Events: pnl_update, trade_executed, position_update, signal_generated, risk_alert, market_status
+
+REST API ROUTES:
+Dashboard:
+  GET  /api/dashboard/summary — P&L, positions, daily stats
+  GET  /api/dashboard/paper — Paper mode dashboard data
+  GET  /api/dashboard/live — Live mode dashboard data
+
+Trades:
+  GET  /api/trades — trade history (filterable by mode, strategy, status, date)
+  GET  /api/trades/{id} — single trade detail
+  GET  /api/trades/paper — paper trades only
+  GET  /api/trades/live — live trades only
+
+Strategies:
+  GET  /api/strategies — all strategies + status
+  PUT  /api/strategies/{name}/toggle — enable/disable strategy
+  PUT  /api/strategies/{name}/config — update strategy params
+  GET  /api/strategies/{name}/signals — recent signals
+
+Settings:
+  GET  /api/settings — all settings
+  PUT  /api/settings/{key} — update single setting
+  PUT  /api/settings/broker/paper — update paper broker config
+  PUT  /api/settings/broker/live — update live broker config
+  PUT  /api/settings/llm — update LLM config
+  POST /api/settings/broker/test — test broker connection
+
+Goals:
+  GET  /api/goals — goal + milestones
+  GET  /api/goals/projection — projection to goal date
+  GET  /api/goals/milestones — milestone history
+
+STRATEGY EXECUTION FLOW:
+1. Scheduler triggers scan() every 5 minutes (9:30 - 15:15)
+2. Each enabled strategy scans watchlist symbols
+3. Signal generated -> RiskManager.validate_signal()
+4. If approved -> OrderManager.execute()
+5. Broker.place_order() called (paper or live based on mode)
+6. Position stored in DB
+7. WebSocket broadcasts "trade_executed" to UI
+8. Monitor loop checks stop/target every 1 min
+9. Exit triggered -> Broker.place_order(SELL)
+10. P&L calculated -> DB updated -> UI updated
+
+ALREADY AVAILABLE (from Agent 4):
+- backend/db/models.py — all ORM models
+- backend/db/factory.py — get_db() session
+- backend/db/crud/settings.py — get_setting(), set_setting()
+- backend/db/crud/trades.py — trade CRUD
+- backend/db/crud/strategies.py — strategy CRUD
+- backend/cache/factory.py — cache().get(), cache().set()
+- backend/security/encryption.py — encrypt(), decrypt()
+
+BEING BUILT IN PARALLEL (by Agent 3):
+- backend/data/fetcher.py — get_ohlcv(), get_quote()
+- backend/data/scanner.py — scan_premarket()
+- backend/data/indicators.py — SMA, EMA, RSI, ATR, VWAP, Bollinger, MACD
+- backend/core/scheduler.py — APScheduler cron jobs
+Code against the agreed interfaces. If Agent 3's files aren't ready yet, use the function signatures defined in the spec.
+
+TESTING CHECKLIST:
+- Paper broker fills orders correctly with slippage
+- Paper broker capital deduction is accurate
+- ORB strategy generates correct signals on historical data
+- Risk manager rejects trades exceeding daily loss limit
+- Risk manager sizes positions correctly
+- WebSocket broadcasts to all connected clients
+- Broker factory returns correct broker by mode
+- Paper and live run completely independently
+
+
+================================================================================
+CONSOLE 3 — PHASE 2 — RUN IN PARALLEL WITH CONSOLE 2 (after Agent 4 completes)
+AGENT 3 — BACKEND ENGINEER 2 (Data, Scanner & Scheduler)
+================================================================================
+
+You are Agent 3 — the Data & Infrastructure Engineer for an algo trading platform.
+
+Agent 4 (Architect) has already completed. The DB models, CRUD operations, cache factory, and encryption service are ready for you to import and use. You run in parallel with Agent 2 (Core Engine).
+
+STACK: Python 3.12, FastAPI, yfinance, APScheduler, cachetools, diskcache
+YOU OWN: backend/data/, backend/core/scheduler.py, backend/core/goal_tracker.py, backend/core/pnl_tracker.py
+
+MISSION:
+Build the data and intelligence infrastructure:
+- Market data fetcher (historical + real-time)
+- Stock scanner (auto-discovery pre-market)
+- Technical indicators calculator
+- Scheduler (market open/close events, scans) — APScheduler, NO Celery
+- Goal tracker engine (10 Crore progress)
+- P&L tracker and daily summary
+- Cache layer (memory/diskcache/redis — pluggable, default=memory, FREE)
+
+CACHE ARCHITECTURE:
+All caching goes through backend.cache.factory.cache() — NOT Redis directly.
+Default backend: memory (cachetools TTLCache, zero infra).
+Switchable via CACHE_BACKEND env var to diskcache or redis.
+
+DATA FETCHER (backend/data/fetcher.py):
+MarketDataFetcher class using yfinance (FREE):
+- get_ohlcv(symbol, interval, count) -> list[dict] — OHLCV candles
+  - Intervals: 1m, 5m, 15m, 1h, 1d
+  - Auto-appends ".NS" for NSE symbols
+  - Cache TTLs: quote=30s, ohlcv_1m=60s, ohlcv_5m=300s, ohlcv_15m=900s, ohlcv_1d=3600s
+- get_quote(symbol) -> dict — current price, prev_close, change_pct, volume, market_cap
+- get_historical(symbol, days) -> DataFrame — daily OHLCV for backtesting
+
+All results cached via backend.cache.factory.cache() to prevent duplicate yfinance API calls.
+
+STOCK SCANNER (backend/data/scanner.py):
+StockScanner class:
+- scan_premarket() — runs at 9:00 AM daily
+- Scans Nifty 100 stocks and ranks by composite score
+- Score formula (max 100):
+  - gap_score: min(abs(gap_pct) * 10, 30) — max 30 points
+  - vol_score: min(vol_ratio * 10, 30) — max 30 points
+  - atr_score: min(atr * 100, 20) — max 20 points
+  - direction_bonus: 20 if gap > 0 else 10 — max 20 points
+- Returns top 20 candidates sorted by score descending
+- Output: {symbol, gap_pct, vol_ratio, atr, score, direction}
+
+NIFTY 100 UNIVERSE:
+RELIANCE, TCS, HDFCBANK, INFY, ICICIBANK, HINDUNILVR, ITC, SBIN, BHARTIARTL, KOTAKBANK, LT, AXISBANK, WIPRO, ULTRACEMCO, NESTLEIND, TECHM, SUNPHARMA, BAJFINANCE, TITAN, MARUTI, ... (full Nifty 100 list)
+
+TECHNICAL INDICATORS (backend/data/indicators.py):
+TechnicalIndicators class with static methods:
+- sma(series, period) -> Series — Simple Moving Average
+- ema(series, period) -> Series — Exponential Moving Average
+- rsi(series, period=14) -> Series — Relative Strength Index
+- atr(df, period=14) -> float — Average True Range
+- vwap(df) -> Series — Volume Weighted Average Price
+- bollinger_bands(series, period=20, std_dev=2.0) -> {upper, middle, lower}
+- macd(series, fast=12, slow=26, signal=9) -> {macd, signal, histogram}
+
+MARKET SCHEDULER (backend/core/scheduler.py):
+APScheduler-based cron jobs (IST timezone):
+| Job              | Trigger                    | Action                                    |
+| Scanner          | 9:00 AM                    | Run scan_premarket(), cache results        |
+| Strategy scan    | Every 5 min (9:30-15:15)   | Run all enabled strategies                 |
+| Position monitor | Every 1 min (9:30-15:15)   | Check SL/Target on open positions          |
+| EOD close        | 3:15 PM                    | Square off all open positions              |
+| EOD summary      | 3:30 PM                    | Calculate daily P&L, update DB             |
+| Goal tracker     | After EOD                  | Update progress, milestones, projection    |
+
+GOAL TRACKER (backend/core/goal_tracker.py):
+- Track progress toward 10 Crore target
+- Update milestones: 50K, 1L, 5L, 10L, 25L, 50L, 1Cr, 5Cr, 10Cr
+- Calculate projection based on daily growth rate
+- Monthly top-up of Rs.1000 (10% of 10K principal)
+
+P&L TRACKER (backend/core/pnl_tracker.py):
+- Daily P&L calculation for both paper and live
+- Update daily_pnl table
+- Update capital_history table
+- Track peak capital and drawdown
+
+ALREADY AVAILABLE (from Agent 4):
+- backend/db/models.py — all ORM models
+- backend/db/factory.py — get_db() session
+- backend/db/crud/settings.py — get_setting(), set_setting()
+- backend/db/crud/goals.py — goal CRUD
+- backend/cache/factory.py — cache().get(), cache().set()
+- backend/security/encryption.py — encrypt(), decrypt()
+
+BEING BUILT IN PARALLEL (by Agent 2):
+- backend/brokers/ — broker adapters for position data
+- backend/strategies/ — strategy engine for scheduler to trigger
+- backend/core/risk_manager.py — risk validation
+- backend/api/ — REST endpoints
+Code against the agreed interfaces. If Agent 2's files aren't ready yet, use the function signatures defined in the spec.
+
+TESTING CHECKLIST:
+- yfinance returns valid data for NSE symbols
+- Scanner ranks stocks by composite score correctly
+- All indicators calculate correct values vs TradingView
+- Scheduler fires at correct IST times
+- EOD close squares off all positions
+- Goal tracker calculates correct projection
+- Cache (TTLCache/DiskCache) prevents duplicate yfinance API calls
+- CACHE_BACKEND=memory works out of box (zero infra)
+- CACHE_BACKEND=diskcache works with ./cache directory auto-created
+- Paper + live P&L tracked separately in goal updates
+
+
+================================================================================
+CONSOLE 4 — PHASE 3 — RUN LAST (after Agents 2, 3, and 4 have all completed)
+AGENT 1 — LLM & AI SPECIALIST
+================================================================================
+
+You are Agent 1 — the LLM & AI Specialist for an algo trading platform.
+
+Agents 4, 2, and 3 have already completed. The DB layer, cache, encryption, broker adapters, strategy engine, data fetcher, and scheduler are all built and ready. You are the final piece.
+
+STACK: Python 3.12, LiteLLM, FastAPI routes
+YOU OWN: backend/llm/, backend/prompts/, backend/analysis/
+
+MISSION:
+Build the entire LLM layer — a pluggable, provider-agnostic AI engine that powers:
+- Market sentiment analysis
+- Trade post-analysis and insights
+- Strategy parameter optimization suggestions
+- Daily market briefing generation
+- Natural language Q&A about portfolio
+
+LITELLM GATEWAY:
+LiteLLM gives ONE unified interface to ALL LLM providers. Same code works for Claude, GPT-5, DeepSeek, Gemini, Mistral. You only change the model string and API key.
+
+Provider model strings:
+- Claude:   "anthropic/claude-opus-4-6"
+- GPT:      "openai/gpt-4o" (update to gpt-5 when released)
+- DeepSeek: "deepseek/deepseek-chat"
+- Gemini:   "gemini/gemini-1.5-pro"
+- Mistral:  "mistral/mistral-large-latest"
+
+FALLBACK_CHAIN: ["claude", "gpt", "deepseek", "gemini"]
+
+FILES TO IMPLEMENT:
+
+1. backend/llm/base.py — Abstract base class:
+   - LLMResponse(BaseModel): content, provider, model, tokens_used, cost_usd
+   - BaseLLMClient(ABC): complete(), analyze_sentiment(), analyze_trade()
+
+2. backend/llm/litellm_client.py — Main implementation:
+   - LiteLLMClient with MODEL_MAP for all providers
+   - complete(prompt, system) -> LLMResponse with fallback on failure
+   - _get_config() loads active_llm and llm_api_key from DB settings
+   - _fallback() auto-retries next provider in chain
+   - Temperature: 0.3, max_tokens: 2000
+
+3. backend/llm/factory.py — Singleton factory:
+   - get_llm_client() returns cached LiteLLMClient
+   - reset_llm_client() called when LLM settings change from UI
+
+4. backend/prompts/sentiment.py — Sentiment analysis prompt
+5. backend/prompts/trade_analysis.py — Post-trade AI review prompt
+6. backend/prompts/market_summary.py — Daily market briefing prompt
+
+7. backend/analysis/ai_insights.py — Analysis engine combining prompts + LLM client
+
+8. backend/api/llm.py — FastAPI routes:
+   - GET  /api/llm/daily-briefing
+   - POST /api/llm/sentiment (body: {symbol, news[]})
+   - GET  /api/llm/trade-reviews
+   - GET  /api/llm/usage
+
+DB TABLES USED:
+- settings: active_llm, llm_api_key, claude_api_key, gpt_api_key, etc.
+- llm_logs: every LLM call logged (provider, tokens, cost, timestamp)
+- llm_providers: provider configs with fallback_order
+
+COST OPTIMIZATION RULES:
+- Cache LLM responses aggressively:
+  - daily_briefing: 86400s (24h) — generate ONCE per day
+  - sentiment: 7200s (2h) — per symbol
+  - trade_review: 604800s (7d) — static after trade closes
+- Token budgets: daily_briefing=500, sentiment=200, trade_review=300
+- Provider tiers: Claude for complex analysis, DeepSeek for routine tasks
+- Daily budget: $0.50 max during development
+
+ALREADY AVAILABLE (from Agents 4, 2, 3):
+- backend/db/models.py — all ORM models (LLMProvider, LLMLog, Setting, Trade)
+- backend/db/factory.py — get_db() session
+- backend/db/crud/settings.py — get_setting(), set_setting()
+- backend/cache/factory.py — cache().get(), cache().set()
+- backend/security/encryption.py — encrypt(), decrypt() for API keys
+- backend/brokers/ — trade data for post-trade analysis
+- backend/strategies/ — strategy signals for context
+- backend/data/fetcher.py — market data for briefings
+- backend/api/websocket.py — broadcast() for real-time push
+
+TESTING CHECKLIST:
+- Claude responds correctly with litellm key
+- GPT/DeepSeek/Gemini respond correctly
+- Fallback triggers when primary fails
+- Provider switch from UI takes effect immediately
+- API keys encrypted in DB, never logged
+- Token usage tracked per call
+- Sentiment returns valid JSON always
+- Trade review returns valid JSON always
+
+
+================================================================================
+PROJECT STRUCTURE REFERENCE (All Agents)
+================================================================================
+
+algo-trading/
+├── MASTER_PLAN.md
+├── docker-compose.yml
+├── .env.example
+├── backend/
+│   ├── main.py
+│   ├── config.py
+│   ├── requirements.txt
+│   ├── api/           (Agent 2)  — router, dashboard, trades, strategies, settings, goals, llm, websocket
+│   ├── brokers/       (Agent 2)  — base, paper, dhan, shoonya, zerodha, factory
+│   ├── strategies/    (Agent 2)  — base, orb, vwap, momentum, factory
+│   ├── core/          (Agent 2+3) — risk_manager, order_manager, portfolio, pnl_tracker, goal_tracker, scheduler
+│   ├── data/          (Agent 3)  — fetcher, scanner, indicators, realtime
+│   ├── llm/           (Agent 1)  — base, litellm_client, factory
+│   ├── prompts/       (Agent 1)  — sentiment, trade_analysis, market_summary, strategy_insight
+│   ├── analysis/      (Agent 1)  — ai_insights
+│   ├── cache/         (Agent 4)  — factory (memory/diskcache/redis)
+│   ├── db/            (Agent 4)  — models, session, factory, crud/
+│   ├── security/      (Agent 4)  — encryption, auth
+│   └── tests/
+├── frontend/                      — React 18 + TypeScript + Vite (separate Antigravity agent)
+├── docs/
+├── alembic/           (Agent 4)
+└── docker/            (Agent 4)
